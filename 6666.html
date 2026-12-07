@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="数据新闻：当世界调成倍速，时间还值多少钱？">
+<title>THE LIFE STORE · 当世界调成倍速</title>
+<style>
+:root{
+  --paper:#FBFAF3;
+  --ink:#383536;
+  --hair:rgba(56,53,54,.22);
+  --hair-soft:rgba(56,53,54,.12);
+  --mute:rgba(56,53,54,.58);
+  --mono:"IBM Plex Mono","SFMono-Regular",Consolas,"Courier New",monospace;
+  --sans:"Helvetica Neue",Arial,"PingFang SC","Microsoft YaHei",sans-serif;
+  --serif:Georgia,"Songti SC","Noto Serif CJK SC",serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);
+  -webkit-font-smoothing:antialiased;line-height:1.9}
+a{color:inherit}
+.wrap{max-width:760px;margin:0 auto;padding:52px 28px 90px}
+
+/* ---------- 小票抬头 ---------- */
+.toolbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:30px;
+  font:10px var(--mono);letter-spacing:.12em;color:var(--mute)}
+.toolbar button{font:10px var(--mono);letter-spacing:.1em;background:none;border:1px solid var(--hair);
+  border-radius:2px;padding:7px 12px;color:var(--ink);cursor:pointer}
+.toolbar button:hover{background:var(--ink);color:var(--paper)}
+.head{text-align:center;padding-bottom:26px;border-bottom:1px dashed var(--ink)}
+.eyebrow{font:10px var(--mono);letter-spacing:.3em;color:var(--mute);margin-bottom:16px}
+h1{font-family:var(--sans);font-size:clamp(28px,6.4vw,46px);line-height:1.1;font-weight:800;
+  letter-spacing:.14em;text-transform:uppercase;margin:0}
+.cn-title{font-family:var(--serif);font-size:clamp(17px,3.4vw,23px);letter-spacing:.06em;
+  margin:16px 0 12px;font-weight:600}
+.head .store-meta{font:10px/1.9 var(--mono);letter-spacing:.18em;color:var(--mute)}
+.ticket-no{display:flex;justify-content:space-between;gap:12px;padding:14px 0 18px;
+  border-bottom:1px dashed var(--hair);font:10px var(--mono);letter-spacing:.14em;color:var(--mute)}
+
+/* ---------- 导语 ---------- */
+.intro{padding:26px 0 8px}
+.intro p{font-size:13.5px;line-height:2.05;letter-spacing:.02em;margin:0 0 15px;color:rgba(56,53,54,.88)}
+.intro p:first-child::first-letter{font-family:var(--serif);font-size:2.6em;line-height:1;float:left;
+  padding:4px 7px 0 0}
+
+/* ---------- 条目 ---------- */
+.item{padding:26px 0 20px;border-bottom:1px dashed var(--hair)}
+.item-row{display:flex;align-items:baseline;gap:10px}
+.item-no{font:600 11px var(--mono);letter-spacing:.06em;min-width:24px}
+.item-name{font-size:14.5px;font-weight:700;letter-spacing:.03em;line-height:1.5}
+.leader{flex:1 1 auto;border-bottom:1px dotted var(--hair);min-width:20px;transform:translateY(-4px)}
+.price{font:600 11px var(--mono);letter-spacing:.06em;white-space:nowrap}
+.item-body{padding:14px 0 0 34px}
+.item-body p{font-size:13px;line-height:2.02;letter-spacing:.015em;color:rgba(56,53,54,.87);margin:0 0 13px}
+.subitem{margin:20px 0 0;padding-left:14px;border-left:1px solid var(--hair-soft)}
+.subitem .item-row{gap:8px}
+.subitem .item-no{font-size:10px;min-width:20px;color:var(--mute)}
+.subitem .item-name{font-size:12.5px;font-weight:600}
+.subitem .price{font-size:10px;color:var(--mute)}
+.subitem .item-body{padding-left:28px}
+.subitem .item-body p{font-size:12.5px}
+
+/* 折叠交互 */
+.fold{cursor:pointer;user-select:none}
+.fold:hover .item-name{text-decoration:underline;text-underline-offset:3px}
+.fold::after{content:"−";font:11px var(--mono);color:var(--mute);margin-left:2px}
+.fold[aria-expanded="false"]::after{content:"+"}
+.item.collapsed .item-body{display:none}
+
+/* ---------- 内嵌交互图 ---------- */
+.embed{margin:20px 0 8px;border:1px solid var(--hair);background:#fff}
+.embed-cap{display:flex;justify-content:space-between;align-items:center;gap:10px;
+  padding:8px 12px;border-bottom:1px dashed var(--hair);
+  font:9px var(--mono);letter-spacing:.12em;color:var(--mute)}
+.embed-cap a{text-decoration:none;border-bottom:1px dotted var(--mute);white-space:nowrap}
+.embed-cap a:hover{color:var(--ink);border-color:var(--ink)}
+.embed iframe{display:block;width:100%;border:0}
+.embed-src{font:9px var(--mono);letter-spacing:.1em;color:var(--mute);margin:6px 0 0}
+
+/* ---------- 结账 ---------- */
+.total{padding:26px 0 12px;border-bottom:1px dashed var(--ink)}
+.total .row{display:flex;justify-content:space-between;align-items:baseline}
+.total .k{font:700 13px var(--mono);letter-spacing:.1em}
+.total .v{font-family:var(--serif);font-size:21px;font-weight:700;letter-spacing:.06em}
+.total .sub{font:9px var(--mono);letter-spacing:.14em;color:var(--mute);margin-top:8px}
+.barcode{width:210px;height:52px;margin:34px auto 8px;
+  background:repeating-linear-gradient(90deg,
+    var(--ink) 0 2px,transparent 2px 4px,
+    var(--ink) 4px 5px,transparent 5px 8px,
+    var(--ink) 8px 12px,transparent 12px 14px)}
+.barcode-no{text-align:center;font:9px var(--mono);letter-spacing:.36em;color:var(--mute)}
+.sign{text-align:center;font-family:var(--serif);font-style:italic;font-size:16px;margin:30px 0 12px}
+.foot{text-align:center;font:9px var(--mono);letter-spacing:.2em;color:var(--mute)}
+
+@media(max-width:600px){
+  .wrap{padding:30px 18px 60px}
+  .item-body{padding-left:0}
+  .subitem .item-body{padding-left:12px}
+  .item-name{font-size:13px}
+  .embed-cap{font-size:8px;letter-spacing:.06em}
+}
+@media print{
+  .toolbar{display:none}
+  .embed{break-inside:avoid}
+  .wrap{padding:0;max-width:none}
+  body{background:#fff}
+  .item,.intro{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+
+  <div class="toolbar">
+    <span>THE LIFE STORE / DATA RECEIPT</span>
+    <button type="button" onclick="window.print()">⎙ 打印小票</button>
+  </div>
+
+  <header class="head">
+    <div class="eyebrow">OPEN 24/7 · EVERYWHERE</div>
+    <h1>The Life Store</h1>
+    <p class="cn-title">当世界调成倍速，时间还值多少钱？</p>
+    <div class="store-meta">BRANCH: EARTH-C137<br>数据新闻 / 155 份问卷 · 全国 30+ 省市</div>
+  </header>
+
+  <div class="ticket-no"><span>2026.12</span><span>#TF-202612</span><span>ITEM COUNT: 06</span></div>
+
+  <section class="intro">
+    <p>睡前窝在床上刷剧、通勤路上听书、赶作业时倍速放网课……不知从什么时候开始，点开视频的第一个动作，不再是等片头，而是先戳右下角的倍速键。1.25 倍、1.5 倍、2.0 倍，数字越调越高，我们总默认一个道理：开得越快，抢回来的时间就越多。</p>
+    <p>但很少有人停下来算这笔账：加速刷完的内容，我们到底记住了多少？费劲儿省出来的时间，又真的用在了实处吗？</p>
+    <p>为了掰扯清这笔「时间账」，我们发放了 155 份覆盖全国 30 多个省市的有效问卷，结合行业公开数据和认知心理学的相关研究，好好聊一聊：忙着给视频加速的我们，到底是赚了时间，还是亏了体验？</p>
+  </section>
+
+  <article class="item" id="s1">
+    <div class="item-row fold" role="button" tabindex="0" aria-expanded="true">
+      <span class="item-no">01</span><span class="item-name">近九成看视频的人都开倍速：快进早就成了默认操作</span>
+      <span class="leader"></span><span class="price">¥ 1.25</span>
+    </div>
+    <div class="item-body">
+      <p>倍速本来只是视频平台一个不起眼的辅助功能，现在早成了绝大多数人的看视频标配。我们的观看节奏，其实早就在不知不觉里被整体调快了。</p>
+      <p>收回的问卷里，只有 11.0%（17/155）的受访者说自己「几乎不会出现，基本保持原速观看」；剩下 89.0%（138/155）都会不同程度地开倍速。其中 38.1%（59 人）「多数观看场景下会主动选择倍速」，15.5%（24 人）「几乎观看所有视听内容时都会使用」，另有 35.5%（55 人）会按内容类型偶尔微调。</p>
+      <p>忙碌程度确实和倍速频率有关，但没那么绝对：觉得自己「较为繁忙」「极度忙碌」的受访者里，高频用倍速的占 59.3%（35/59）；时间相对宽松的群体里，这个比例也有 50.0%（48/96）。每天手机使用 8 小时以上的人里，51.4%（19/37）属于高频倍速用户。忙，只是把倍速从「偶尔」推到了「经常」。</p>
+      <div class="embed">
+        <div class="embed-cap"><span>FIG. 01 / 155 份问卷，155 个格子——从「89%」走到具体的人</span><a href="people-155.html" target="_blank" rel="noopener">↗ 独立打开</a></div>
+        <iframe src="people-155.html" title="155 份问卷单元图：悬停看一个人，点击展开其变量" loading="lazy" style="height:820px"></iframe>
+      </div>
+      <p class="embed-src">交互提示：悬停任一格看这个人的年龄、性别、学历与最常档位；点击可在右侧展开窄面板。下方切片按钮按最常档位重新着色。</p>
+    </div>
+  </article>
+
+  <article class="item" id="s2">
+    <div class="item-row fold" role="button" tabindex="0" aria-expanded="true">
+      <span class="item-no">02</span><span class="item-name">为什么总忍不住开倍速？一边是剧太水，一边是人太急</span>
+      <span class="leader"></span><span class="price">¥ 1.50</span>
+    </div>
+    <div class="item-body">
+      <p>倍速能变成全民习惯，从来不是单方面的原因——一边是内容越做越「水」，一边是时间越来越赶，两头一挤，大家自然就按下了加速键。</p>
+ <p>从内容这边说，「节奏拖、水分多」是出现次数最多的理由：六道原因题合计 1883 人次里，这一项被选中 456 人次（24.2%）；按人算，91.0%（141/155）至少在一个场景里勾过它。大家也不只是调快，还会直接绕过去：63.9%（99/155）拖进度条跳转，55.5%（86/155）借助 AI 总结、文字摘要抓重点。</p>
+      <p>从观众这边看，现实的时间压力同样在推：74.2%（115/155）至少一次选了「现实生活日程紧凑」，71.6%（111/155）承认自己追求「短时间内吸收大量信息」的高效感。群体习惯（63.2%）和长期形成的固定模式（74.8%）也占了不小比重——倍速最初是主动选择的功能，久了就成了下意识的动作。</p>
+      <div class="embed">
+        <div class="embed-cap"><span>FIG. 02 / 六类调速原因，按人次排序——「效率」只排第五</span><a href="reasons.html" target="_blank" rel="noopener">↗ 独立打开</a></div>
+        <iframe src="reasons.html" title="六类调速原因人次条形图，两段式动画" loading="lazy" style="height:640px"></iframe>
+      </div>
+      <p class="embed-src">动画说明：六条先以灰色长出，再按内容侧 / 观众端 / 习惯类依次染色，最后才出现旁注。</p>
+    </div>
+  </article>
+
+  <article class="item" id="s3">
+    <div class="item-row fold" role="button" tabindex="0" aria-expanded="true">
+      <span class="item-no">03</span><span class="item-name">开倍速「省」的时间，其实早就打了折</span>
+      <span class="leader"></span><span class="price">¥ 2.00</span>
+    </div>
+    <div class="item-body">
+      <p>我们总盯着省下来的那几分钟，却很少算速度带来的损耗。播放速度越调越高，我们接收信息的质量、看内容的情感体验，其实都在跟着打折扣。</p>
+      <div class="subitem">
+        <div class="item-row fold" role="button" tabindex="0" aria-expanded="true">
+          <span class="item-no">1、</span><span class="item-name">知识类内容：2 倍速下，正确率只掉了 2.5 个百分点</span>
+          <span class="leader"></span><span class="price">¥ 2.00</span>
+        </div>
+        <div class="item-body">
+          <p>认知心理学的研究早就证实：人脑处理视听信息是有速度阈值的，一旦超出舒适区间，大脑就只能抓住最表层的信息，没法做深度理解，也留不下长期记忆。</p>
+          <p>有研究数据显示：播放速度提到 1.5 倍时，人对细节信息的记忆留存率，比原速下降了 23%；到 2.0 倍速的时候，对核心知识点的理解准确率会下降近 35%。</p>
+          <p>但在我们自己的小实验里，结果没那么戏剧化。按受访者观看这条视频时自选的速度分组，原速组（38 人）三道知识题的平均正确率是 62.3%，1.5× 组（54 人）也是 62.3%，2.0× 组（63 人）是 59.8%——从原速到 2.0×，只差 2.5 个百分点，统计上并不显著。速度上去了，脑子并没有跟着「关机」。</p>
+          <p>2.0× 组里 69.8%（44/63）至少答错了一道题，和原速组的 68.4% 几乎一样。真正随速度明显变化的，是「有没有看完」——这件事，下面这张图会讲得更清楚。</p>
+        </div>
+      </div>
+      <div class="subitem">
+        <div class="item-row fold" role="button" tabindex="0" aria-expanded="true">
+          <span class="item-no">2、</span><span class="item-name">剧情类内容：速度越快，越难被打动</span>
+          <span class="leader"></span><span class="price">¥ 1.75</span>
+        </div>
+        <div class="item-body">
+          <p>如果说知识类内容的损耗，还能靠「抓重点」勉强补回来，那叙事类内容的情感价值，在倍速里被稀释得更明显。</p>
+          <p>有实证研究发现，随着倍速提高，观众对剧情的情绪共情得分会明显下降：1.5 倍速下，对角色情绪的共情程度比原速低了 18.2%；到 2.0 倍速，整体的沉浸感降幅超过了 40%。高倍速状态下，观众只能勉强跟上剧情走向，镜头语言、配乐氛围、演员的微表情这些细节全被压缩了，故事的感染力自然大打折扣。</p>
+          <p>我们的调研里，原速观看者的体验满意度平均 5.39 分（10 分制，n=38），1.5× 组 5.22 分（n=54），2.0× 组 5.11 分（n=63）。三组只差 0.28 分——说不上「打了折」，但也没有因为更快而更满足。共情量表（5 分制）也是同样的方向：3.34 / 3.06 / 3.02。</p>
+        </div>
+      </div>
+      <div class="embed">
+        <div class="embed-cap"><span>FIG. 03 / 一条倍速滑块串起两图：理解没怎么变，看完的比例在掉</span><a href="slider.html" target="_blank" rel="noopener">↗ 独立打开</a></div>
+        <iframe src="slider.html" title="正确率与完播率双折线图，1.0 到 2.0 倍速滑块联动" loading="lazy" style="height:780px"></iframe>
+      </div>
+      <p class="embed-src">交互提示：拖动滑块，松手停在 1.0× / 1.5× / 2.0×。两个数字直接换值，不做滚动计数。</p>
+    </div>
+  </article>
+
+  <article class="item" id="s4">
+    <div class="item-row fold" role="button" tabindex="0" aria-expanded="true">
+      <span class="item-no">04</span><span class="item-name">观众其实一点都不盲目：什么内容开多快，心里都有数</span>
+      <span class="leader"></span><span class="price">¥ 1.43</span>
+    </div>
+    <div class="item-body">
+      <p>总有人说开倍速是「浮躁」「不求甚解」，但调研数据告诉我们：观众根本不是盲目求快，反而针对不同内容，攒出了一套特别精细的调速策略。倍速本质上，其实是大家自己琢磨出来的时间分配方案。</p>
+      <p>六类内容的平均倍速集中在 1.35× 到 1.50× 之间，最大差距只有 0.15 倍。至少在一个场景里用过 2.0× 及以上的有 78.7%（122/155），但把 2.0× 作为这条视频自选速度的，是 40.6%（63/155）。多数人的舒适区，还是落在 1.25× 到 1.5× 之间。</p>
+      <p>说白了，大家根本不是追求「越快越好」，而是给不同价值的内容，匹配了不同权重的时间——没用的资讯快点过，重要的知识慢慢看；消遣的剧情提提速，走心的故事保原速。这笔时间账，普通人心里算得明白着呢。</p>
+      <div class="embed">
+        <div class="embed-cap"><span>FIG. 04 / 速度地图：六类内容 × 五档位，均速由档位加权得出</span><a href="speed-map.html" target="_blank" rel="noopener">↗ 独立打开</a></div>
+        <iframe src="speed-map.html" title="六类内容五档位速度地图，悬停看人数与差异" loading="lazy" style="height:860px"></iframe>
+      </div>
+      <p class="embed-src">交互提示：悬停格子看人数、占比与全样本差值；悬停行标看均速加权过程；悬停列头按该档位重排。</p>
+    </div>
+  </article>
+
+  <article class="item" id="s5">
+    <div class="item-row fold" role="button" tabindex="0" aria-expanded="true">
+      <span class="item-no">05</span><span class="item-name">最耐人寻味的矛盾：越省时间，我们反而越「没时间」</span>
+      <span class="leader"></span><span class="price">¥ 0.00</span>
+    </div>
+    <div class="item-body">
+      <p>既然大家调速都这么精打细算，那倍速真的帮我们省下时间了吗？答案可能刚好反过来。</p>
+      <div class="subitem">
+        <div class="item-row fold" role="button" tabindex="0" aria-expanded="true">
+          <span class="item-no">1、</span><span class="item-name">省出来的时间去哪了？58.7% 又流回了线上娱乐</span>
+          <span class="leader"></span><span class="price">¥ 0.70</span>
+        </div>
+        <div class="item-body">
+          <p>调研中我们问了一个问题：「靠倍速省出来的碎片时间，你一般用来做什么？」58.7%（91/155）选择浏览娱乐视频等线上休闲，47.1%（73/155）用于线下放空休息，39.4%（61/155）用于线上社交。八项用途合计 266.5%——同一段时间被分给了好几件事。</p>
+          <p>倍速省出 10 分钟，转头就刷了三条短视频；加速看完一部剧，立刻用省下来的时间点开下一部。我们费尽力气从内容里「挤」出来的时间，转头又填进了更多的内容消费里。</p>
+          <div class="embed">
+            <div class="embed-cap"><span>FIG. 05 / 自己算一遍：填进你每天看视频的分钟数</span><a href="time-counter.html" target="_blank" rel="noopener">↗ 独立打开</a></div>
+            <iframe src="time-counter.html" title="时间计数器：按倍速折算省下的时间" loading="lazy" style="height:700px"></iframe>
+          </div>
+        </div>
+      </div>
+      <div class="subitem">
+        <div class="item-row fold" role="button" tabindex="0" aria-expanded="true">
+          <span class="item-no">2、</span><span class="item-name">越加速越焦虑，我们掉进了倍速的怪圈</span>
+          <span class="leader"></span><span class="price">¥ 0.30</span>
+        </div>
+        <div class="item-body">
+          <p>倍速本来的设计初衷，是提升效率、缓解信息过载。但现实里，它反而变成了「扩容工具」：因为能看得更快，我们就往日程里塞更多内容；内容越堆越多，又不得不把倍速开得更快。</p>
+          <p>一来二去就形成了一个越转越快的怪圈。</p>
+          <p>这就是所谓的「倍速悖论」：越靠倍速省时间，我们反而越觉得时间不够用；越觉得时间不够，就越依赖倍速。我们花了好多心思纠结该开 1.25 倍还是 1.5 倍，努力把每一分钟都「用满」，却很少停下来想：拼命省下来的这些时间，到底要用来过怎样的生活？</p>
+          <div class="embed">
+            <div class="embed-cap"><span>FIG. 06 / 四步闭环：内容太多 → 开倍速 → 省出空闲 → 再塞回去</span><a href="loop.html" target="_blank" rel="noopener">↗ 独立打开</a></div>
+            <iframe src="loop.html" title="四步闭环图：点击看证据、滚动点亮箭头、关掉倍速的出口" loading="lazy" style="height:960px"></iframe>
+          </div>
+          <p class="embed-src">交互提示：点击节点看证据；滚动按顺序点亮箭头；04 与 01 之间的虚线是「关掉倍速」的出口。</p>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <article class="item" id="s6">
+    <div class="item-row fold" role="button" tabindex="0" aria-expanded="true">
+      <span class="item-no">06</span><span class="item-name">倍速可以开，但别让它成了唯一选项</span>
+      <span class="leader"></span><span class="price">FREE</span>
+    </div>
+    <div class="item-body">
+      <p>回到最开始的问题：倍速到底要不要开？</p>
+      <p>答案其实很简单：当然可以开，但别让倍速变成你唯一的观看节奏，更别让它渗进生活的所有角落。</p>
+      <p>倍速本身从来不是什么「原罪」，它就是信息爆炸的时代里，普通人应对内容洪流的一件实用工具。冗余的资讯、拖沓的剧情，开倍速快速扫过，本来就是很高效的选择。</p>
+      <p>真正值得警惕的是，当加速变成了默认习惯，我们会慢慢丢掉慢下来的耐心——碰到好故事不肯慢慢品，遇到知识点不肯沉下心琢磨，就连和人相处的时候，都忍不住想让人「说重点」。</p>
+      <p>我们当然可以用倍速对付不重要的内容，但一定要记得：给真正重要的知识、故事和人，留一点原速的耐心。</p>
+      <p>毕竟生活没有进度条，也没有倍速键。那些最有价值的时间，从来都快不得。</p>
+    </div>
+  </article>
+
+  <section class="total">
+    <div class="row"><span class="k">TOTAL</span><span class="v">ONE DAY</span></div>
+    <div class="sub">ITEM COUNT: 06　·　TAX INCL.　·　DATA RECEIPT NO. #TF-202612</div><!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="数据新闻：当世界调成倍速，时间还值多少钱？">
+<title>THE LIFE STORE · 当世界调成倍速</title>
+<style>
+:root{
+  --paper:#FBFAF3;
+  --ink:#383536;
+  --hair:rgba(56,53,54,.22);
+  --hair-soft:rgba(56,53,54,.12);
+  --mute:rgba(56,53,54,.58);
+  --mono:"IBM Plex Mono","SFMono-Regular",Consolas,"Courier New",monospace;
+  --sans:"Helvetica Neue",Arial,"PingFang SC","Microsoft YaHei",sans-serif;
+  --serif:Georgia,"Songti SC","Noto Serif CJK SC",serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);
+  -webkit-font-smoothing:antialiased;line-height:1.9}
+a{color:inherit}
+.wrap{max-width:760px;margin:0 auto;padding:52px 28px 90px}
+
+/* ---------- 小票抬头 ---------- */
+.toolbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:30px;
+  font:10px var(--mono);letter-spacing:.12em;color:var(--mute)}
+.toolbar button{font:10px var(--mono);letter-spacing:.1em;background:none;border:1px solid var(--hair);
+  border-radius:2px;padding:7px 12px;color:var(--ink);cursor:pointer}
+.toolbar button:hover{background:var(--ink);color:var(--paper)}
+.head{text-align:center;padding-bottom:26px;border-bottom:1px dashed var(--ink)}
+.eyebrow{font:10px var(--mono);letter-spacing:.3em;color:var(--mute);margin-bottom:16px}
+h1{font-family:var(--sans);font-size:clamp(28px,6.4vw,46px);line-height:1.1;font-weight:800;
+  letter-spacing:.14em;text-transform:uppercase;margin:0}
+.cn-title{font-family:var(--serif);font-size:clamp(17px,3.4vw,23px);letter-spacing:.06em;
+  margin:16px 0 12px;font-weight:600}
+.head .store-meta{font:10px/1.9 var(--mono);letter-spacing:.18em;color:var(--mute)}
+.ticket-no{display:flex;justify-content:space-between;gap:12px;padding:14px 0 18px;
+  border-bottom:1px dashed var(--hair);font:10px var(--mono);letter-spacing:.14em;color:var(--mute)}
+
+/* ---------- 导语 ---------- */
+.intro{padding:26px 0 8px}
+.intro p{font-size:13.5px;line-height:2.05;letter-spacing:.02em;margin:0 0 15px;color:rgba(56,53,54,.88)}
+.intro p:first-child::first-letter{font-family:var(--serif);font-size:2.6em;line-height:1;float:left;
+  padding:4px 7px 0 0}
+
+/* ---------- 条目 ---------- */
+.item{padding:26px 0 20px;border-bottom:1px dashed var(--hair)}
+.item-row{display:flex;align-items:baseline;gap:10px}
+.item-no{font:600 11px var(--mono);letter-spacing:.06em;min-width:24px}
+.item-name{font-size:14.5px;font-weight:700;letter-spacing:.03em;line-height:1.5}
+.leader{flex:1 1 auto;border-bottom:1px dotted var(--hair);min-width:20px;transform:translateY(-4px)}
+.price{font:600 11px var(--mono);letter-spacing:.06em;white-space:nowrap}
+.item-body{padding:14px 0 0 34px}
+.item-body p{font-size:13px;line-height:2.02;letter-spacing:.015em;color:rgba(56,53,54,.87);margin:0 0 13px}
+.subitem{margin:20px 0 0;padding-left:14px;border-left:1px solid var(--hair-soft)}
+.subitem .item-row{gap:8px}
+.subitem .item-no{font-size:10px;min-width:20px;color:var(--mute)}
+.subitem .item-name{font-size:12.5px;font-weight:600}
+.subitem .price{font-size:10px;color:var(--mute)}
+.subitem .item-body{padding-left:28px}
+.subitem .item-body p{font-size:12.5px}
+
+/* 折叠交互 */
+.fold{cursor:pointer;user-select:none}
+.fold:hover .item-name{text-decoration:underline;text-underline-offset:3px}
+.fold::after{content:"−";font:11px var(--mono);color:var(--mute);margin-left:2px}
+.fold[aria-expanded="false"]::after{content:"+"}
+.item.collapsed .item-body{display:none}
+
+/* ---------- 内嵌交互图 ---------- */
+.embed{margin:20px 0 8px;border:1px solid var(--hair);background:#fff}
+.embed-cap{display:flex;justify-content:space-between;align-items:center;gap:10px;
+  padding:8px 12px;border-bottom:1px dashed var(--hair);
+  font:9px var(--mono);letter-spacing:.12em;color:var(--mute)}
+.embed-cap a{text-decoration:none;border-bottom:1px dotted var(--mute);white-space:nowrap}
+.embed-cap a:hover{color:var(--ink);border-color:var(--ink)}
+.embed iframe{display:block;width:100%;border:0}
+.embed-src{font:9px var(--mono);letter-spacing:.1em;color:var(--mute);margin:6px 0 0}
+
+/* ---------- 结账 ---------- */
+.total{padding:26px 0 12px;border-bottom:1px dashed var(--ink)}
+.total .row{display:flex;justify-content:space-between;align-items:baseline}
+.total .k{font:700 13px var(--mono);letter-spacing:.1em}
+.total .v{font-family:var(--serif);font-size:21px;font-weight:700;letter-spacing:.06em}
+.total .sub{font:9px var(--mono);letter-spacing:.14em;color:var(--mute);margin-top:8px}
+.barcode{width:210px;height:52px;margin:34px auto 8px;
+  background:repeating-linear-gradient(90deg,
+    var(--ink) 0 2px,transparent 2px 4px,
+    var(--ink) 4px 5px,transparent 5px 8px,
+    var(--ink) 8px 12px,transparent 12px 14px)}
+.barcode-no{text-align:center;font:9px var(--mono);letter-spacing:.36em;color:var(--mute)}
+.sign{text-align:center;font-family:var(--serif);font-style:italic;font-size:16px;margin:30px 0 12px}
+.foot{text-align:center;font:9px var(--mono);letter-spacing:.2em;color:var(--mute)}
+
+@media(max-width:600px){
+  .wrap{padding:30px 18px 60px}
+  .item-body{padding-left:0}
+  .subitem .item-body{padding-left:12px}
+  .item-name{font-size:13px}
+  .embed-cap{font-size:8px;letter-spacing:.06em}
+}
+@media print{
+  .toolbar{display:none}
+  .embed{break-inside:avoid}
+  .wrap{padding:0;max-width:none}
+  body{background:#fff}
+  .item,.intro{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+
+  <div class="toolbar">
+    <span>THE LIFE STORE / DATA RECEIPT</span>
+    <button type="button" onclick="window.print()">⎙ 打印小票</button>
+  </div>
+
+  <header class="head">
+    <div class="eyebrow">OPEN 24/7 · EVERYWHERE</div>
+    <h1>The Life Store</h1>
+    <p class="cn-title">当世界调成倍速，时间还值多少钱？</p>
+    <div class="store-meta">BRANCH: EARTH-C137<br>数据新闻 / 155 份问卷 · 全国 30+ 省市</div>
+  </header>
+
+  <div class="ticket-no"><span>2026.12</span><span>#TF-202612</span><span>ITEM COUNT: 06</span></div>
+
+  <section class="intro">
+    <p>睡前窝在床上刷剧、通勤路上听书、赶作业时倍速放网课……不知从什么时候开始，点开视频的第一个动作，不再是等片头，而是先戳右下角的倍速键。1.25 倍、1.5 倍、2.0 倍，数字越调越高，我们总默认一个道理：开得越快，抢回来的时间就越多。</p>
+    <p>但很少有人停下来算这笔账：加速刷完的内容，我们到底记住了多少？费劲儿省出来的时间，又真的用在了实处吗？</p>
+    <p>为了掰扯清这笔「时间账」，我们发放了 155 份覆盖全国 30 多个省市的有效问卷，结合行业公开数据和认知心理学的相关研究，好好聊一聊：忙着给视频加速的我们，到底是赚了时间，还是亏了体验？</p>
+  </section>
+
+  <article class="item" id="s1">
+    <div class="item-row fold" role="button" tabindex="0" aria-expanded="true">
+      <span class="item-no">01</span><span class="item-name">近九成看视频的人都开倍速：快进早就成了默认操作</span>
+      <span class="leader"></span><span class="price">¥ 1.25</span>
+    </div>
+    <div class="item-body">
+      <p>倍速本来只是视频平台一个不起眼的辅助功能，现在早成了绝大多数人的看视频标配。我们的观看节奏，其实早就在不知不觉里被整体调快了。</p>
+      <p>收回的问卷里，只有 11.0%（17/155）的受访者说自己「几乎不会出现，基本保持原速观看」；剩下 89.0%（138/155）都会不同程度地开倍速。其中 38.1%（59 人）「多数观看场景下会主动选择倍速」，15.5%（24 人）「几乎观看所有视听内容时都会使用」，另有 35.5%（55 人）会按内容类型偶尔微调。</p>
+      <p>忙碌程度确实和倍速频率有关，但没那么绝对：觉得自己「较为繁忙」「极度忙碌」的受访者里，高频用倍速的占 59.3%（35/59）；时间相对宽松的群体里，这个比例也有 50.0%（48/96）。每天手机使用 8 小时以上的人里，51.4%（19/37）属于高频倍速用户。忙，只是把倍速从「偶尔」推到了「经常」。</p>
+      <div class="embed">
+        <div class="embed-cap"><span>FIG. 01 / 155 份问卷，155 个格子——从「89%」走到具体的人</span><a href="people-155.html" target="_blank" rel="noopener">↗ 独立打开</a></div>
+        <iframe src="people-155.html" title="155 份问卷单元图：悬停看一个人，点击展开其变量" loading="lazy" style="height:820px"></iframe>
+      </div>
+      <p class="embed-src">交互提示：悬停任一格看这个人的年龄、性别、学历与最常档位；点击可在右侧展开窄面板。下方切片按钮按最常档位重新着色。</p>
+    </div>
+  </article>
+
+  <article class="item" id="s2">
+    <div class="item-row fold" role="button" tabindex="0" aria-expanded="true">
+      <span class="item-no">02</span><span class="item-name">为什么总忍不住开倍速？一边是剧太水，一边是人太急</span>
+      <span class="leader"></span><span class="price">¥ 1.50</span>
+    </div>
+    <div class="item-body">
+      <p>倍速能变成全民习惯，从来不是单方面的原因——一边是内容越做越「水」，一边是时间越来越赶，两头一挤，大家自然就按下了加速键。</p>
+ <p>从内容这边说，「节奏拖、水分多」是出现次数最多的理由：六道原因题合计 1883 人次里，这一项被选中 456 人次（24.2%）；按人算，91.0%（141/155）至少在一个场景里勾过它。大家也不只是调快，还会直接绕过去：63.9%（99/155）拖进度条跳转，55.5%（86/155）借助 AI 总结、文字摘要抓重点。</p>
+      <p>从观众这边看，现实的时间压力同样在推：74.2%（115/155）至少一次选了「现实生活日程紧凑」，71.6%（111/155）承认自己追求「短时间内吸收大量信息」的高效感。群体习惯（63.2%）和长期形成的固定模式（74.8%）也占了不小比重——倍速最初是主动选择的功能，久了就成了下意识的动作。</p>
+      <div class="embed">
+        <div class="embed-cap"><span>FIG. 02 / 六类调速原因，按人次排序——「效率」只排第五</span><a href="reasons.html" target="_blank" rel="noopener">↗ 独立打开</a></div>
+        <iframe src="reasons.html" title="六类调速原因人次条形图，两段式动画" loading="lazy" style="height:640px"></iframe>
+      </div>
+      <p class="embed-src">动画说明：六条先以灰色长出，再按内容侧 / 观众端 / 习惯类依次染色，最后才出现旁注。</p>
+    </div>
+  </article>
+
+  <article class="item" id="s3">
+    <div class="item-row fold" role="button" tabindex="0" aria-expanded="true">
+      <span class="item-no">03</span><span class="item-name">开倍速「省」的时间，其实早就打了折</span>
+      <span class="leader"></span><span class="price">¥ 2.00</span>
+    </div>
+    <div class="item-body">
+      <p>我们总盯着省下来的那几分钟，却很少算速度带来的损耗。播放速度越调越高，我们接收信息的质量、看内容的情感体验，其实都在跟着打折扣。</p>
+      <div class="subitem">
+        <div class="item-row fold" role="button" tabindex="0" aria-expanded="true">
+          <span class="item-no">1、</span><span class="item-name">知识类内容：2 倍速下，正确率只掉了 2.5 个百分点</span>
+          <span class="leader"></span><span class="price">¥ 2.00</span>
+        </div>
+        <div class="item-body">
+          <p>认知心理学的研究早就证实：人脑处理视听信息是有速度阈值的，一旦超出舒适区间，大脑就只能抓住最表层的信息，没法做深度理解，也留不下长期记忆。</p>
+          <p>有研究数据显示：播放速度提到 1.5 倍时，人对细节信息的记忆留存率，比原速下降了 23%；到 2.0 倍速的时候，对核心知识点的理解准确率会下降近 35%。</p>
+          <p>但在我们自己的小实验里，结果没那么戏剧化。按受访者观看这条视频时自选的速度分组，原速组（38 人）三道知识题的平均正确率是 62.3%，1.5× 组（54 人）也是 62.3%，2.0× 组（63 人）是 59.8%——从原速到 2.0×，只差 2.5 个百分点，统计上并不显著。速度上去了，脑子并没有跟着「关机」。</p>
+          <p>2.0× 组里 69.8%（44/63）至少答错了一道题，和原速组的 68.4% 几乎一样。真正随速度明显变化的，是「有没有看完」——这件事，下面这张图会讲得更清楚。</p>
+        </div>
+      </div>
+      <div class="subitem">
+        <div class="item-row fold" role="button" tabindex="0" aria-expanded="true">
+          <span class="item-no">2、</span><span class="item-name">剧情类内容：速度越快，越难被打动</span>
+          <span class="leader"></span><span class="price">¥ 1.75</span>
+        </div>
+        <div class="item-body">
+          <p>如果说知识类内容的损耗，还能靠「抓重点」勉强补回来，那叙事类内容的情感价值，在倍速里被稀释得更明显。</p>
+          <p>有实证研究发现，随着倍速提高，观众对剧情的情绪共情得分会明显下降：1.5 倍速下，对角色情绪的共情程度比原速低了 18.2%；到 2.0 倍速，整体的沉浸感降幅超过了 40%。高倍速状态下，观众只能勉强跟上剧情走向，镜头语言、配乐氛围、演员的微表情这些细节全被压缩了，故事的感染力自然大打折扣。</p>
+          <p>我们的调研里，原速观看者的体验满意度平均 5.39 分（10 分制，n=38），1.5× 组 5.22 分（n=54），2.0× 组 5.11 分（n=63）。三组只差 0.28 分——说不上「打了折」，但也没有因为更快而更满足。共情量表（5 分制）也是同样的方向：3.34 / 3.06 / 3.02。</p>
+        </div>
+      </div>
+      <div class="embed">
+        <div class="embed-cap"><span>FIG. 03 / 一条倍速滑块串起两图：理解没怎么变，看完的比例在掉</span><a href="slider.html" target="_blank" rel="noopener">↗ 独立打开</a></div>
+        <iframe src="slider.html" title="正确率与完播率双折线图，1.0 到 2.0 倍速滑块联动" loading="lazy" style="height:780px"></iframe>
+      </div>
+      <p class="embed-src">交互提示：拖动滑块，松手停在 1.0× / 1.5× / 2.0×。两个数字直接换值，不做滚动计数。</p>
+    </div>
+  </article>
+
+  <article class="item" id="s4">
+    <div class="item-row fold" role="button" tabindex="0" aria-expanded="true">
+      <span class="item-no">04</span><span class="item-name">观众其实一点都不盲目：什么内容开多快，心里都有数</span>
+      <span class="leader"></span><span class="price">¥ 1.43</span>
+    </div>
+    <div class="item-body">
+      <p>总有人说开倍速是「浮躁」「不求甚解」，但调研数据告诉我们：观众根本不是盲目求快，反而针对不同内容，攒出了一套特别精细的调速策略。倍速本质上，其实是大家自己琢磨出来的时间分配方案。</p>
+      <p>六类内容的平均倍速集中在 1.35× 到 1.50× 之间，最大差距只有 0.15 倍。至少在一个场景里用过 2.0× 及以上的有 78.7%（122/155），但把 2.0× 作为这条视频自选速度的，是 40.6%（63/155）。多数人的舒适区，还是落在 1.25× 到 1.5× 之间。</p>
+      <p>说白了，大家根本不是追求「越快越好」，而是给不同价值的内容，匹配了不同权重的时间——没用的资讯快点过，重要的知识慢慢看；消遣的剧情提提速，走心的故事保原速。这笔时间账，普通人心里算得明白着呢。</p>
+      <div class="embed">
+        <div class="embed-cap"><span>FIG. 04 / 速度地图：六类内容 × 五档位，均速由档位加权得出</span><a href="speed-map.html" target="_blank" rel="noopener">↗ 独立打开</a></div>
+        <iframe src="speed-map.html" title="六类内容五档位速度地图，悬停看人数与差异" loading="lazy" style="height:860px"></iframe>
+      </div>
+      <p class="embed-src">交互提示：悬停格子看人数、占比与全样本差值；悬停行标看均速加权过程；悬停列头按该档位重排。</p>
+    </div>
+  </article>
+
+  <article class="item" id="s5">
+    <div class="item-row fold" role="button" tabindex="0" aria-expanded="true">
+      <span class="item-no">05</span><span class="item-name">最耐人寻味的矛盾：越省时间，我们反而越「没时间」</span>
+      <span class="leader"></span><span class="price">¥ 0.00</span>
+    </div>
+    <div class="item-body">
+      <p>既然大家调速都这么精打细算，那倍速真的帮我们省下时间了吗？答案可能刚好反过来。</p>
+      <div class="subitem">
+        <div class="item-row fold" role="button" tabindex="0" aria-expanded="true">
+          <span class="item-no">1、</span><span class="item-name">省出来的时间去哪了？58.7% 又流回了线上娱乐</span>
+          <span class="leader"></span><span class="price">¥ 0.70</span>
+        </div>
+        <div class="item-body">
+          <p>调研中我们问了一个问题：「靠倍速省出来的碎片时间，你一般用来做什么？」58.7%（91/155）选择浏览娱乐视频等线上休闲，47.1%（73/155）用于线下放空休息，39.4%（61/155）用于线上社交。八项用途合计 266.5%——同一段时间被分给了好几件事。</p>
+          <p>倍速省出 10 分钟，转头就刷了三条短视频；加速看完一部剧，立刻用省下来的时间点开下一部。我们费尽力气从内容里「挤」出来的时间，转头又填进了更多的内容消费里。</p>
+          <div class="embed">
+            <div class="embed-cap"><span>FIG. 05 / 自己算一遍：填进你每天看视频的分钟数</span><a href="time-counter.html" target="_blank" rel="noopener">↗ 独立打开</a></div>
+            <iframe src="time-counter.html" title="时间计数器：按倍速折算省下的时间" loading="lazy" style="height:700px"></iframe>
+          </div>
+        </div>
+      </div>
+      <div class="subitem">
+        <div class="item-row fold" role="button" tabindex="0" aria-expanded="true">
+          <span class="item-no">2、</span><span class="item-name">越加速越焦虑，我们掉进了倍速的怪圈</span>
+          <span class="leader"></span><span class="price">¥ 0.30</span>
+        </div>
+        <div class="item-body">
+          <p>倍速本来的设计初衷，是提升效率、缓解信息过载。但现实里，它反而变成了「扩容工具」：因为能看得更快，我们就往日程里塞更多内容；内容越堆越多，又不得不把倍速开得更快。</p>
+          <p>一来二去就形成了一个越转越快的怪圈。</p>
+          <p>这就是所谓的「倍速悖论」：越靠倍速省时间，我们反而越觉得时间不够用；越觉得时间不够，就越依赖倍速。我们花了好多心思纠结该开 1.25 倍还是 1.5 倍，努力把每一分钟都「用满」，却很少停下来想：拼命省下来的这些时间，到底要用来过怎样的生活？</p>
+          <div class="embed">
+            <div class="embed-cap"><span>FIG. 06 / 四步闭环：内容太多 → 开倍速 → 省出空闲 → 再塞回去</span><a href="loop.html" target="_blank" rel="noopener">↗ 独立打开</a></div>
+            <iframe src="loop.html" title="四步闭环图：点击看证据、滚动点亮箭头、关掉倍速的出口" loading="lazy" style="height:960px"></iframe>
+          </div>
+          <p class="embed-src">交互提示：点击节点看证据；滚动按顺序点亮箭头；04 与 01 之间的虚线是「关掉倍速」的出口。</p>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <article class="item" id="s6">
+    <div class="item-row fold" role="button" tabindex="0" aria-expanded="true">
+      <span class="item-no">06</span><span class="item-name">倍速可以开，但别让它成了唯一选项</span>
+      <span class="leader"></span><span class="price">FREE</span>
+    </div>
+    <div class="item-body">
+      <p>回到最开始的问题：倍速到底要不要开？</p>
+      <p>答案其实很简单：当然可以开，但别让倍速变成你唯一的观看节奏，更别让它渗进生活的所有角落。</p>
+      <p>倍速本身从来不是什么「原罪」，它就是信息爆炸的时代里，普通人应对内容洪流的一件实用工具。冗余的资讯、拖沓的剧情，开倍速快速扫过，本来就是很高效的选择。</p>
+      <p>真正值得警惕的是，当加速变成了默认习惯，我们会慢慢丢掉慢下来的耐心——碰到好故事不肯慢慢品，遇到知识点不肯沉下心琢磨，就连和人相处的时候，都忍不住想让人「说重点」。</p>
+      <p>我们当然可以用倍速对付不重要的内容，但一定要记得：给真正重要的知识、故事和人，留一点原速的耐心。</p>
+      <p>毕竟生活没有进度条，也没有倍速键。那些最有价值的时间，从来都快不得。</p>
+    </div>
+  </article>
+
+  <section class="total">
+    <div class="row"><span class="k">TOTAL</span><span class="v">ONE DAY</span></div>
+    <div class="sub">ITEM COUNT: 06　·　TAX INCL.　·　DATA RECEIPT NO. #TF-202612</div>
+  </section>
+
+  <div class="barcode" aria-hidden="true"></div>
+  <div class="barcode-no">2026 12 07</div>
+  <p class="sign">“Leave some time at 1.0×.”</p>
+  <div class="foot">*** CUSTOMER COPY ***</div>
+
+</main>
+<script>
+// 小票条目：点击标题行折叠 / 展开正文
+document.querySelectorAll('.fold').forEach(function(el){
+  function toggle(){
+    const item = el.closest('.item');
+    const collapsed = item.classList.toggle('collapsed');
+    el.setAttribute('aria-expanded', String(!collapsed));
+  }
+  el.addEventListener('click', toggle);
+  el.addEventListener('keydown', function(e){
+    if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); toggle(); }
+  });
+});
+</script>
+</body>
+</html>
+
+  </section>
+
+  <div class="barcode" aria-hidden="true"></div>
+  <div class="barcode-no">2026 12 07</div>
+  <p class="sign">“Leave some time at 1.0×.”</p>
+  <div class="foot">*** CUSTOMER COPY ***</div>
+
+</main>
+<script>
+// 小票条目：点击标题行折叠 / 展开正文
+document.querySelectorAll('.fold').forEach(function(el){
+  function toggle(){
+    const item = el.closest('.item');
+    const collapsed = item.classList.toggle('collapsed');
+    el.setAttribute('aria-expanded', String(!collapsed));
+  }
+  el.addEventListener('click', toggle);
+  el.addEventListener('keydown', function(e){
+    if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); toggle(); }
+  });
+});
+</script>
+</body>
+</html>
