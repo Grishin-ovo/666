@@ -1,0 +1,2315 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="数据新闻：当世界调成倍速，时间还值多少钱？">
+<title>THE LIFE STORE · 当世界调成倍速</title>
+<style>
+:root{
+  --paper:#FBFAF3;
+  --ink:#383536;
+  --hair:rgba(56,53,54,.22);
+  --hair-soft:rgba(56,53,54,.12);
+  --mute:rgba(56,53,54,.58);
+  --mono:"IBM Plex Mono","SFMono-Regular",Consolas,"Courier New",monospace;
+  --sans:"Helvetica Neue",Arial,"PingFang SC","Microsoft YaHei",sans-serif;
+  --serif:Georgia,"Songti SC","Noto Serif CJK SC",serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);
+  -webkit-font-smoothing:antialiased;line-height:1.9}
+a{color:inherit}
+.wrap{max-width:760px;margin:0 auto;padding:52px 28px 90px}
+
+/* ---------- 小票抬头 ---------- */
+.toolbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:30px;
+  font:10px var(--mono);letter-spacing:.12em;color:var(--mute)}
+.toolbar button{font:10px var(--mono);letter-spacing:.1em;background:none;border:1px solid var(--hair);
+  border-radius:2px;padding:7px 12px;color:var(--ink);cursor:pointer}
+.toolbar button:hover{background:var(--ink);color:var(--paper)}
+.head{text-align:center;padding-bottom:26px;border-bottom:1px dashed var(--ink)}
+.eyebrow{font:10px var(--mono);letter-spacing:.3em;color:var(--mute);margin-bottom:16px}
+h1{font-family:var(--sans);font-size:clamp(28px,6.4vw,46px);line-height:1.1;font-weight:800;
+  letter-spacing:.14em;text-transform:uppercase;margin:0}
+.cn-title{font-family:var(--serif);font-size:clamp(17px,3.4vw,23px);letter-spacing:.06em;
+  margin:16px 0 12px;font-weight:600}
+.head .store-meta{font:10px/1.9 var(--mono);letter-spacing:.18em;color:var(--mute)}
+.ticket-no{display:flex;justify-content:space-between;gap:12px;padding:14px 0 18px;
+  border-bottom:1px dashed var(--hair);font:10px var(--mono);letter-spacing:.14em;color:var(--mute)}
+
+/* ---------- 导语 ---------- */
+.intro{padding:26px 0 8px}
+.intro p{font-size:13.5px;line-height:2.05;letter-spacing:.02em;margin:0 0 15px;color:rgba(56,53,54,.88)}
+.intro p:first-child::first-letter{font-family:var(--serif);font-size:2.6em;line-height:1;float:left;
+  padding:4px 7px 0 0}
+
+/* ---------- 条目 ---------- */
+.item{padding:26px 0 20px;border-bottom:1px dashed var(--hair)}
+.item-row{display:flex;align-items:baseline;gap:10px}
+.item-no{font:600 11px var(--mono);letter-spacing:.06em;min-width:24px}
+.item-name{font-size:14.5px;font-weight:700;letter-spacing:.03em;line-height:1.5}
+.leader{flex:1 1 auto;border-bottom:1px dotted var(--hair);min-width:20px;transform:translateY(-4px)}
+.price{font:600 11px var(--mono);letter-spacing:.06em;white-space:nowrap}
+.item-body{padding:14px 0 0 34px}
+.item-body p{font-size:13px;line-height:2.02;letter-spacing:.015em;color:rgba(56,53,54,.87);margin:0 0 13px}
+.subitem{margin:20px 0 0;padding-left:14px;border-left:1px solid var(--hair-soft)}
+.subitem .item-row{gap:8px}
+.subitem .item-no{font-size:10px;min-width:20px;color:var(--mute)}
+.subitem .item-name{font-size:12.5px;font-weight:600}
+.subitem .price{font-size:10px;color:var(--mute)}
+.subitem .item-body{padding-left:28px}
+.subitem .item-body p{font-size:12.5px}
+
+/* 折叠交互 */
+.fold{cursor:pointer;user-select:none}
+.fold:hover .item-name{text-decoration:underline;text-underline-offset:3px}
+.fold::after{content:"−";font:11px var(--mono);color:var(--mute);margin-left:2px}
+.fold[aria-expanded="false"]::after{content:"+"}
+.item.collapsed .item-body{display:none}
+
+/* ---------- 内嵌交互图 ---------- */
+.embed{margin:20px 0 8px;border:1px solid var(--hair);background:#fff}
+.embed-cap{display:flex;justify-content:space-between;align-items:center;gap:10px;
+  padding:8px 12px;border-bottom:1px dashed var(--hair);
+  font:9px var(--mono);letter-spacing:.12em;color:var(--mute)}
+.embed-cap a{text-decoration:none;border-bottom:1px dotted var(--mute);white-space:nowrap}
+.embed-cap a:hover{color:var(--ink);border-color:var(--ink)}
+.embed iframe{display:block;width:100%;border:0}
+.embed-src{font:9px var(--mono);letter-spacing:.1em;color:var(--mute);margin:6px 0 0}
+
+/* ---------- 结账 ---------- */
+.total{padding:26px 0 12px;border-bottom:1px dashed var(--ink)}
+.total .row{display:flex;justify-content:space-between;align-items:baseline}
+.total .k{font:700 13px var(--mono);letter-spacing:.1em}
+.total .v{font-family:var(--serif);font-size:21px;font-weight:700;letter-spacing:.06em}
+.total .sub{font:9px var(--mono);letter-spacing:.14em;color:var(--mute);margin-top:8px}
+.barcode{width:210px;height:52px;margin:34px auto 8px;
+  background:repeating-linear-gradient(90deg,
+    var(--ink) 0 2px,transparent 2px 4px,
+    var(--ink) 4px 5px,transparent 5px 8px,
+    var(--ink) 8px 12px,transparent 12px 14px)}
+.barcode-no{text-align:center;font:9px var(--mono);letter-spacing:.36em;color:var(--mute)}
+.sign{text-align:center;font-family:var(--serif);font-style:italic;font-size:16px;margin:30px 0 12px}
+.foot{text-align:center;font:9px var(--mono);letter-spacing:.2em;color:var(--mute)}
+
+@media(max-width:600px){
+  .wrap{padding:30px 18px 60px}
+  .item-body{padding-left:0}
+  .subitem .item-body{padding-left:12px}
+  .item-name{font-size:13px}
+  .embed-cap{font-size:8px;letter-spacing:.06em}
+}
+@media print{
+  .toolbar{display:none}
+  .embed{break-inside:avoid}
+  .wrap{padding:0;max-width:none}
+  body{background:#fff}
+  .item,.intro{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+
+  <div class="toolbar">
+    <span>THE LIFE STORE / DATA RECEIPT</span>
+    <button type="button" onclick="window.print()">⎙ 打印小票</button>
+  </div>
+
+  <header class="head">
+    <div class="eyebrow">OPEN 24/7 · EVERYWHERE</div>
+    <h1>The Life Store</h1>
+    <p class="cn-title">当世界调成倍速，时间还值多少钱？</p>
+    <div class="store-meta">BRANCH: EARTH-C137<br>数据新闻 / 155 份问卷 · 全国 30+ 省市</div>
+  </header>
+
+  <div class="ticket-no"><span>2026.12</span><span>#TF-202612</span><span>ITEM COUNT: 06</span></div>
+
+  <section class="intro">
+    <p>睡前窝在床上刷剧、通勤路上听书、赶作业时倍速放网课……不知从什么时候开始，点开视频的第一个动作，不再是等片头，而是先戳右下角的倍速键。1.25 倍、1.5 倍、2.0 倍，数字越调越高，我们总默认一个道理：开得越快，抢回来的时间就越多。</p>
+    <p>但很少有人停下来算这笔账：加速刷完的内容，我们到底记住了多少？费劲儿省出来的时间，又真的用在了实处吗？</p>
+    <p>为了掰扯清这笔「时间账」，我们发放了 155 份覆盖全国 30 多个省市的有效问卷，结合行业公开数据和认知心理学的相关研究，好好聊一聊：忙着给视频加速的我们，到底是赚了时间，还是亏了体验？</p>
+  </section>
+
+  <article class="item" id="s1">
+    <div class="item-row fold" role="button" tabindex="0" aria-expanded="true">
+      <span class="item-no">01</span><span class="item-name">近九成看视频的人都开倍速：快进早就成了默认操作</span>
+      <span class="leader"></span><span class="price">¥ 1.25</span>
+    </div>
+    <div class="item-body">
+      <p>倍速本来只是视频平台一个不起眼的辅助功能，现在早成了绝大多数人的看视频标配。我们的观看节奏，其实早就在不知不觉里被整体调快了。</p>
+      <p>收回的问卷里，只有 11.0%（17/155）的受访者说自己「几乎不会出现，基本保持原速观看」；剩下 89.0%（138/155）都会不同程度地开倍速。其中 38.1%（59 人）「多数观看场景下会主动选择倍速」，15.5%（24 人）「几乎观看所有视听内容时都会使用」，另有 35.5%（55 人）会按内容类型偶尔微调。</p>
+      <p>忙碌程度确实和倍速频率有关，但没那么绝对：觉得自己「较为繁忙」「极度忙碌」的受访者里，高频用倍速的占 59.3%（35/59）；时间相对宽松的群体里，这个比例也有 50.0%（48/96）。每天手机使用 8 小时以上的人里，51.4%（19/37）属于高频倍速用户。忙，只是把倍速从「偶尔」推到了「经常」。</p>
+      <div class="embed">
+        <div class="embed-cap"><span>FIG. 01 / 155 份问卷，155 个格子——从「89%」走到具体的人</span><a href="#" class="open-fig" data-fig="fig1">↗ 独立打开</a></div>
+        <iframe id="fig1" srcdoc="&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;zh-CN&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;
+&lt;title&gt;八九个人 · 155 个具体的人&lt;/title&gt;
+&lt;style&gt;
+:root{
+  --paper:#FBF7F2; --ink:#6B2029; --ink-deep:#4A141B; --muted:#9B8A86;
+  --line:#DED4CE; --card:#FFFDF9;
+  --serif:&quot;Songti SC&quot;,&quot;Noto Serif CJK SC&quot;,&quot;Source Han Serif SC&quot;,Georgia,serif;
+  --mono:&quot;IBM Plex Mono&quot;,&quot;SFMono-Regular&quot;,Consolas,&quot;Courier New&quot;,monospace;
+  --sans:&quot;PingFang SC&quot;,&quot;Microsoft YaHei&quot;,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;padding:58px 32px 48px;background:var(--paper);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+.sheet{max-width:980px;margin:0 auto}
+.kicker{font:500 9px/1.4 var(--mono);letter-spacing:.24em;color:var(--muted)}
+h1{font-family:var(--serif);font-size:40px;font-weight:600;letter-spacing:.08em;margin:12px 0 10px}
+.sub{font-size:12px;line-height:1.8;letter-spacing:.06em;color:#8A7875;margin:0}
+.rule{height:1px;background:var(--line);margin:26px 0 24px}
+
+.bar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:0 0 22px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:3px;overflow:hidden}
+.seg button{
+  font:10px var(--mono);letter-spacing:.08em;padding:8px 14px;cursor:pointer;
+  background:transparent;color:#8A7875;border:0;border-right:1px solid var(--line);transition:.16s
+}
+.seg button:last-child{border-right:0}
+.seg button:hover{color:var(--ink)}
+.seg button.on{background:var(--ink);color:#FBF7F2}
+.bar .note{font:10px var(--mono);letter-spacing:.05em;color:#AD9E9A}
+
+.layout{display:flex;gap:26px;align-items:flex-start}
+.gridwrap{flex:1 1 auto;min-width:0}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:5px;max-width:612px}
+.cell{
+  aspect-ratio:1;min-height:26px;border-radius:1px;cursor:pointer;position:relative;
+  background:var(--ink);border:1px solid var(--ink);
+  transition:background .22s,border-color .22s,transform .14s,box-shadow .14s
+}
+.cell:hover{transform:translateY(-2px);z-index:2;box-shadow:0 4px 10px rgba(74,20,27,.2)}
+.cell.outline{background:#FBF7F2;border-color:#C8BAB4}
+.cell.tier0{background:#FBF7F2;border-color:#C8BAB4}
+.cell.tier1{background:#B9848B;border-color:#B9848B}
+.cell.tier2{background:var(--ink);border-color:var(--ink)}
+.cell.active{box-shadow:0 0 0 2px var(--paper),0 0 0 4px #241417;z-index:3}
+.blank{aspect-ratio:1}
+
+.side{
+  display:none;flex:0 0 24%;width:24%;min-width:186px;
+  border-left:1px solid var(--line);padding:6px 0 6px 20px;position:sticky;top:24px
+}
+.layout.open .side{display:block}
+.side-h{display:flex;justify-content:space-between;align-items:baseline;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.side-h b{font:500 11px var(--mono);letter-spacing:.1em;color:var(--ink)}
+.side-h button{font:10px var(--mono);background:none;border:0;color:var(--muted);cursor:pointer;padding:0}
+.side-h button:hover{color:var(--ink)}
+.side-lead{font:10px var(--mono);letter-spacing:.06em;color:#AD9E9A;margin:12px 0 16px}
+.pline{font-size:10.5px;line-height:2.05;letter-spacing:.02em;color:#5B4E4C;margin:0 0 13px;padding-left:11px;border-left:2px solid #D8C6C2}
+.pline b{display:block;font:500 9px var(--mono);letter-spacing:.16em;color:#AC9994;margin-bottom:2px}
+.pline span{color:var(--ink-deep)}
+.side-foot{font:9px/1.8 var(--mono);color:#B3A49F;margin-top:18px;padding-top:10px;border-top:1px solid var(--line)}
+
+.stats{margin-top:26px;display:flex;align-items:flex-end;gap:18px}
+.big{font-family:var(--serif);font-size:64px;line-height:.95;letter-spacing:-.02em;color:var(--ink)}
+.big small{font-family:var(--mono);font-size:16px;letter-spacing:.08em;margin-left:6px}
+.statline{font:10px/1.9 var(--mono);letter-spacing:.06em;color:var(--muted);padding-bottom:8px}
+.legend{display:flex;flex-direction:column;gap:6px;margin:0 0 0 auto;font:10px var(--mono);color:var(--muted)}
+.legend div{display:flex;align-items:center;gap:8px}
+.legend i{width:13px;height:13px;display:inline-block;border:1px solid #C8BAB4;background:#FBF7F2}
+.legend i.f{background:var(--ink);border-color:var(--ink)}
+.legend i.t1{background:#B9848B;border-color:#B9848B}
+.legend i.t2{background:var(--ink);border-color:var(--ink)}
+
+.foot{margin:42px 0 0;padding-top:14px;border-top:1px solid var(--line);font:9.5px/2 var(--mono);letter-spacing:.04em;color:#A69792;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.wm{font-family:var(--serif);font-size:20px;letter-spacing:.08em;color:rgba(107,32,41,.12)}
+
+.tip{
+  position:fixed;z-index:60;pointer-events:none;opacity:0;transform:translateY(3px);
+  transition:opacity .12s,transform .12s;background:var(--card);border:1px solid #D9CBC6;
+  box-shadow:0 10px 26px rgba(74,20,27,.14);border-radius:3px;padding:10px 12px;min-width:168px
+}
+.tip.show{opacity:1;transform:translateY(0)}
+.tip .th{font:500 9px var(--mono);letter-spacing:.12em;color:var(--ink);padding-bottom:6px;border-bottom:1px solid #E8DFDB;margin-bottom:6px}
+.tip .tr{display:flex;justify-content:space-between;gap:12px;font-size:10.5px;color:#8A7976;padding:2px 0}
+.tip .tr b{font:500 10.5px var(--mono);color:#43383A}
+
+@media(max-width:720px){
+  body{padding:34px 14px}
+  .layout{flex-direction:column}
+  .side{flex:1 1 auto;width:100%;min-width:0;border-left:0;border-top:1px solid var(--line);padding:14px 0 0;position:static}
+  .grid{gap:3px}
+  .big{font-size:52px}
+}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;main class=&quot;sheet&quot;&gt;
+  &lt;div class=&quot;kicker&quot;&gt;DATA / 155 RESPONDENTS / UNIT CHART&lt;/div&gt;
+  &lt;h1&gt;八九个人&lt;/h1&gt;
+  &lt;p class=&quot;sub&quot;&gt;每 100 个看视频的人里，89 个手指按过倍速键。&lt;/p&gt;
+  &lt;div class=&quot;rule&quot;&gt;&lt;/div&gt;
+
+  &lt;div class=&quot;bar&quot;&gt;
+    &lt;div class=&quot;seg&quot; id=&quot;seg&quot;&gt;
+      &lt;button class=&quot;on&quot; data-mode=&quot;freq&quot;&gt;是否倍速&lt;/button&gt;
+      &lt;button data-mode=&quot;tier&quot;&gt;按最常档位切片&lt;/button&gt;
+    &lt;/div&gt;
+    &lt;span class=&quot;note&quot; id=&quot;hint&quot;&gt;一个方块 = 一个人　·　点开方块，看 TA 的情况&lt;/span&gt;
+  &lt;/div&gt;
+
+  &lt;div class=&quot;layout&quot; id=&quot;layout&quot;&gt;
+    &lt;div class=&quot;gridwrap&quot;&gt;&lt;div class=&quot;grid&quot; id=&quot;grid&quot;&gt;&lt;/div&gt;&lt;/div&gt;
+    &lt;aside class=&quot;side&quot; id=&quot;side&quot;&gt;
+      &lt;div class=&quot;side-h&quot;&gt;&lt;b id=&quot;sideId&quot;&gt;记录 001&lt;/b&gt;&lt;button id=&quot;close&quot;&gt;✕ 关闭&lt;/button&gt;&lt;/div&gt;
+      &lt;p class=&quot;side-lead&quot;&gt;没有姓名，只有变量&lt;/p&gt;
+      &lt;div id=&quot;sideBody&quot;&gt;&lt;/div&gt;
+      &lt;div class=&quot;side-foot&quot;&gt;六场景速度：虚构 / 纪实 / 展演 / 知识 / 杂糅 / 劝服&lt;br&gt;最常档位＝三档众数，并列取较高档&lt;/div&gt;
+    &lt;/aside&gt;
+  &lt;/div&gt;
+
+  &lt;div class=&quot;stats&quot;&gt;
+    &lt;div class=&quot;big&quot; id=&quot;big&quot;&gt;89&lt;small&gt;%&lt;/small&gt;&lt;/div&gt;
+    &lt;div class=&quot;statline&quot; id=&quot;statline&quot;&gt;138 / 155　·　按 Q7 自述，17 人基本保持原速&lt;br&gt;样本为便利抽样，不宜外推总体&lt;/div&gt;
+    &lt;div class=&quot;legend&quot; id=&quot;legend&quot;&gt;&lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;div class=&quot;foot&quot;&gt;&lt;span&gt;N = 155　·　最常档位＝六类场景速度归入三档后的众数，并列取较高档　·　数据来自同一份问卷&lt;/span&gt;&lt;span class=&quot;wm&quot;&gt;VISUAL SAMPLE&lt;/span&gt;&lt;/div&gt;
+&lt;/main&gt;
+
+&lt;div class=&quot;tip&quot; id=&quot;tip&quot;&gt;&lt;/div&gt;
+
+&lt;script&gt;
+const RAW = `1|女|18~24岁|大学本科|B|BECEEE|A|C|C|B|B|B|3|3|A
+2|女|18~24岁|大学本科|C|CEBEEE|A|A|C|B|B|B|3|3|A
+3|女|18~24岁|大学本科|C|BAAEAA|A|A|A|B|B|B|3|5|A
+4|女|18~24岁|大学专科|A|AAAAAA|-|A|A|B|B|B|5|9|H
+5|女|18~24岁|大学本科|B|CDCCCC|C|B|C|C|C|C|3|3|C
+6|女|41~50岁|大学专科|B|BAAAAA|B|B|B|A|B|B|3|8|A
+7|男|18~24岁|大学本科|B|CBCABA|B|B|C|A|C|A|5|7|A
+8|女|18~24岁|大学本科|B|BBBBBC|A|B|C|B|B|A|3|5|A
+9|女|18~24岁|大学本科|C|BABACA|A|A|C|B|B|B|5|10|A
+10|女|18~24岁|大学本科|C|CCBCEE|A|A|B|A|B|B|4|5|A
+11|女|18~24岁|大学本科|C|ECECAE|A|B|C|B|B|B|4|9|A
+12|女|18~24岁|大学本科|C|ECEBAE|A|B|C|B|B|B|4|5|A
+13|女|18~24岁|大学本科|D|ECABAE|A|B|C|A|B|B|4|6|C
+14|女|18~24岁|大学本科|A|AAAAAA|-|A|A|C|B|B|4|7|B
+15|女|18~24岁|大学本科|A|ACAAAE|-|B|A|B|B|B|4|6|A
+16|女|18~24岁|大学本科|B|EBBBBC|C|A|A|B|B|B|5|7|D
+17|女|18~24岁|大学本科|C|AABBAA|-|B|B|B|B|B|4|8|A
+18|女|18~24岁|大学本科|B|EEAEAE|A|B|C|D|C|B|2|6|A
+19|女|18~24岁|大学本科|D|ECECEE|A|A|C|B|B|B|4|6|A
+20|女|18~24岁|大学本科|C|CCCCAA|A|C|A|B|A|A|2|8|C
+21|女|18~24岁|大学本科|C|CCCBCC|C|C|B|C|A|C|4|8|D
+22|女|18~24岁|大学本科|B|ADAEEE|-|C|C|D|D|D|1|2|B
+23|女|18~24岁|大学本科|A|ABACAA|-|B|C|A|B|B|4|3|G
+24|女|18~24岁|大学本科|C|EAEAEA|A|B|C|A|B|B|4|5|H
+25|女|18~24岁|大学本科|B|ABABAE|-|B|C|B|B|B|5|6|A
+26|女|18~24岁|大学本科|B|BDBAAE|A|B|C|B|B|B|3|3|A
+27|女|18~24岁|大学本科|B|DECEAA|A|C|B|B|B|A|2|4|A
+28|女|18~24岁|大学本科|B|ABACAA|-|B|C|B|B|B|4|7|D
+29|女|18~24岁|大学本科|B|AAAEAE|-|B|C|B|B|B|4|8|A
+30|女|18~24岁|大学本科|C|CECABA|B|A|C|A|B|B|4|8|A
+31|女|18~24岁|大学本科|B|AAAAAA|-|A|A|B|B|B|4|6|A
+32|女|18~24岁|大学本科|C|EEACEC|A|A|C|B|B|B|3|7|A
+33|男|41~50岁|大学本科|B|CCAACC|A|C|C|D|D|A|3|6|A
+34|女|18岁以下|高中/中专/技校|C|EEEEEE|F|B|C|A|D|B|3|5|G
+35|女|18~24岁|大学本科|B|ACACCE|-|A|B|B|B|B|3|6|A
+36|女|18~24岁|大学本科|B|AAEAAE|-|A|A|B|B|B|5|10|A
+37|女|31~40岁|大学本科|A|AAAAAA|-|A|A|B|B|B|4|10|A
+38|男|18~24岁|大学本科|B|AABCBA|-|B|C|B|A|B|3|5|B
+39|女|18~24岁|大学本科|C|AEEAAE|-|B|C|B|B|B|4|7|A
+40|男|18~24岁|大学本科|C|BCBABB|A|B|B|A|B|B|3|5|B
+41|女|18~24岁|大学本科|D|ECAEAC|B|A|C|B|B|B|3|6|A
+42|女|51~60岁|大学本科|A|AAAAAA|-|A|A|C|A|B|4|5|G
+43|男|18~24岁|大学本科|B|EEEEEE|A|B|C|B|B|B|3|3|A
+44|男|18~24岁|大学本科|B|BAAAAA|A|B|B|C|B|B|3|7|A
+45|女|18~24岁|大学本科|C|ECCCCC|F|B|B|B|B|B|5|10|A
+46|男|18~24岁|大学本科|B|AAAAAA|-|B|A|C|C|B|3|5|C
+47|女|18~24岁|大学本科|B|EAAAAA|B|B|B|A|B|A|4|6|D
+48|男|18~24岁|大学本科|B|AAACAA|-|A|C|D|B|B|4|9|G
+49|男|31~40岁|大学本科|B|BAABAA|A|A|B|B|B|B|3|6|A
+50|女|18~24岁|大学本科|A|AEAEAA|-|A|A|D|B|B|4|4|G
+51|女|41~50岁|大学专科|A|BBBAAA|A|B|B|B|B|B|5|10|A
+52|男|51~60岁|大学本科|C|EBDBDC|A|B|C|B|B|C|1|2|A
+53|男|31~40岁|大学专科|C|CEBCDC|A|A|B|A|A|B|1|5|A
+54|男|18~24岁|高中/中专/技校|B|BDBDCC|C|A|A|C|B|B|2|10|A
+55|女|31~40岁|硕士|D|CBECEC|C|A|B|C|B|B|5|9|B
+56|女|25~30岁|初中及以下|C|BADDCE|A|A|C|B|B|D|2|3|A
+57|女|18岁以下|大学本科|B|ACBBCC|A|A|A|B|B|B|5|7|A
+58|男|18~24岁|大学本科|D|DEBCEA|A|A|C|A|B|B|2|5|A
+59|男|18岁以下|大学专科|B|EEAABE|B|A|C|A|D|B|5|9|E
+60|女|31~40岁|大学本科|C|CAADEB|A|A|A|B|B|B|1|3|A
+61|男|18~24岁|大学专科|C|BCCEAA|A|A|C|A|D|B|3|9|D
+62|男|25~30岁|大学专科|B|DDCCCB|A|A|B|A|C|C|1|9|F
+63|女|25~30岁|高中/中专/技校|C|CBCEBD|A|B|C|B|B|B|5|9|B
+64|女|31~40岁|初中及以下|C|EEAEBC|B|A|A|A|B|B|2|6|A
+65|男|41~50岁|大学本科|B|CCACCC|A|A|A|A|B|D|4|5|E
+66|女|18岁以下|博士及以上|C|ECDBCC|A|A|A|C|C|B|5|1|C
+67|男|31~40岁|大学本科|C|BAACED|A|A|A|B|D|B|5|9|A
+68|女|18~24岁|硕士|D|CDAECA|A|B|B|B|B|B|4|3|A
+69|女|25~30岁|大学本科|C|ECABDD|A|A|C|C|B|D|3|3|F
+70|女|51~60岁|大学本科|B|CEECAA|A|A|B|A|B|B|4|3|A
+71|女|25~30岁|大学本科|C|CCEBCA|C|A|C|A|B|D|3|10|A
+72|女|31~40岁|大学专科|C|CABEEE|A|A|C|B|A|B|1|2|C
+73|女|18~24岁|高中/中专/技校|D|AABBAB|C|A|B|B|C|B|2|0|A
+74|女|51~60岁|大学本科|B|BEBCAE|A|A|B|B|B|C|2|2|D
+75|女|25~30岁|初中及以下|B|CCDDCC|A|B|C|B|B|D|3|10|C
+76|男|18~24岁|大学本科|C|CBBEAE|A|B|A|A|D|D|4|6|G
+77|女|18~24岁|大学本科|B|ADDCCB|A|C|B|A|C|B|1|1|B
+78|男|25~30岁|大学专科|C|EEAABC|A|A|B|A|B|B|5|3|E
+79|男|18~24岁|硕士|C|ADECEB|B|A|B|D|B|B|2|6|B
+80|男|51~60岁|高中/中专/技校|C|CCCEEB|A|A|B|C|A|A|4|8|A
+81|男|25~30岁|大学本科|C|EABBAA|B|A|A|C|B|B|2|4|A
+82|男|25~30岁|高中/中专/技校|D|CDAABE|A|A|A|B|C|C|1|3|A
+83|男|18~24岁|大学专科|D|BECCBB|A|A|C|B|B|C|4|3|A
+84|男|31~40岁|大学专科|B|BEEEAA|A|A|A|A|D|B|5|4|A
+85|女|31~40岁|大学专科|D|BBDBBD|B|A|A|D|C|B|1|0|E
+86|女|31~40岁|大学专科|A|DDBCCE|A|A|B|B|B|B|5|4|A
+87|女|25~30岁|大学本科|D|CAABCA|A|A|B|D|B|B|3|7|A
+88|女|18~24岁|大学本科|C|DABDCB|C|A|C|C|A|B|1|9|B
+89|女|25~30岁|高中/中专/技校|C|ECDBEB|C|A|C|A|B|B|3|1|B
+90|女|18~24岁|大学专科|D|ABBCCB|A|A|C|B|B|B|3|5|C
+91|女|31~40岁|大学本科|A|BCDDEA|A|A|C|C|C|B|4|4|B
+92|男|31~40岁|大学本科|D|DBCACA|E|A|C|A|B|B|4|2|A
+93|女|41~50岁|高中/中专/技校|C|AABCED|C|A|C|B|B|B|4|2|B
+94|女|18~24岁|大学本科|C|EBABCD|B|A|C|C|A|B|2|3|A
+95|女|25~30岁|大学本科|A|CECBCC|A|A|B|C|A|B|5|1|F
+96|女|31~40岁|硕士|B|BDEEEE|A|A|C|C|D|B|5|6|D
+97|男|41~50岁|大学本科|C|CACDAD|A|A|C|B|B|B|2|1|A
+98|男|41~50岁|硕士|C|CACCDA|B|A|B|A|B|B|5|9|D
+99|男|61岁及以上|大学本科|B|EECDAA|B|A|C|D|B|B|3|8|A
+100|女|31~40岁|大学专科|B|DBCDCC|A|A|C|D|B|A|3|0|G
+101|男|18~24岁|高中/中专/技校|C|CCBCDC|B|A|C|C|D|A|1|10|A
+102|女|41~50岁|大学专科|A|CAEDEE|A|A|B|D|D|D|5|2|A
+103|女|61岁及以上|大学专科|B|BCAACA|A|A|C|C|C|D|2|5|C
+104|男|18岁以下|大学本科|C|CDBBCA|A|A|A|B|D|B|2|7|A
+105|女|18~24岁|大学本科|B|CEBCCA|A|A|B|B|C|D|4|9|A
+106|男|31~40岁|初中及以下|B|EECDBD|B|A|A|A|A|B|4|10|C
+107|女|18~24岁|大学专科|D|CBBECC|A|A|C|A|B|B|4|9|A
+108|女|31~40岁|大学本科|C|ACACAB|B|B|B|B|B|B|2|0|A
+109|女|25~30岁|大学本科|D|CDBECA|B|A|C|B|C|D|3|9|C
+110|男|18岁以下|大学本科|B|CCBECA|B|B|C|A|B|A|2|1|A
+111|男|31~40岁|大学专科|B|ADBEEA|A|A|A|A|B|C|2|1|A
+112|男|25~30岁|大学本科|B|EAECCE|A|A|B|A|B|B|2|1|A
+113|男|18~24岁|博士及以上|C|EAEBBB|A|A|C|D|B|C|1|8|A
+114|男|18岁以下|大学本科|B|EDAAAA|A|A|B|B|B|A|2|1|A
+115|男|25~30岁|大学本科|B|CACDBC|A|A|A|B|B|B|3|8|B
+116|女|31~40岁|初中及以下|D|ABBEEB|A|A|A|B|B|D|4|4|A
+117|男|18~24岁|大学专科|C|CBAEAB|A|A|B|B|D|B|4|5|F
+118|男|18~24岁|硕士|C|CACECA|A|A|B|B|D|B|4|3|D
+119|女|51~60岁|初中及以下|B|ABCBEB|B|A|C|A|B|B|2|0|A
+120|男|18~24岁|大学本科|C|BEBCAE|A|B|B|B|D|B|2|5|A
+121|女|41~50岁|高中/中专/技校|C|EBABCA|A|A|A|B|A|B|4|6|A
+122|男|41~50岁|大学专科|C|AAEABA|B|A|C|D|D|C|1|4|D
+123|男|18~24岁|高中/中专/技校|D|DCBEAA|B|A|C|A|C|D|1|3|A
+124|男|18~24岁|初中及以下|A|EBDBAA|B|A|B|A|B|B|4|4|D
+125|男|18~24岁|大学本科|C|ABBBAB|A|B|A|B|B|D|1|0|A
+126|男|25~30岁|大学专科|C|EAABBC|A|A|B|A|B|A|1|2|B
+127|女|41~50岁|高中/中专/技校|C|BDCBBC|B|A|B|A|B|B|2|7|B
+128|女|25~30岁|高中/中专/技校|D|BBDBCE|B|A|C|B|B|A|1|4|A
+129|女|51~60岁|大学本科|A|AAABDD|C|A|A|A|B|B|2|3|B
+130|女|31~40岁|大学专科|A|ABEEBA|A|A|B|C|B|B|2|9|C
+131|男|18~24岁|初中及以下|B|DACBBA|B|A|B|C|A|B|1|4|A
+132|女|41~50岁|硕士|D|BBACDC|A|A|B|A|B|D|2|0|A
+133|女|41~50岁|初中及以下|B|DBADDE|A|A|B|C|B|A|1|9|B
+134|男|18~24岁|硕士|C|ACAEBB|A|A|B|A|B|B|4|6|A
+135|男|18~24岁|大学本科|B|BABCED|A|C|C|C|C|B|2|0|A
+136|女|18~24岁|高中/中专/技校|C|CEBDCD|A|A|B|A|B|B|5|2|E
+137|男|31~40岁|高中/中专/技校|D|BCBCBA|A|B|B|B|C|B|4|5|A
+138|男|18~24岁|大学本科|D|CCBCBB|A|A|B|A|B|B|1|9|D
+139|男|18~24岁|初中及以下|C|CAAEEC|A|A|B|B|B|B|1|9|A
+140|女|31~40岁|初中及以下|B|AADCCE|B|A|A|D|B|B|2|0|F
+141|女|25~30岁|初中及以下|B|DDCECC|A|A|A|A|B|B|3|5|A
+142|男|41~50岁|大学本科|C|DAACCC|B|A|B|B|B|A|3|1|F
+143|女|41~50岁|大学本科|C|DACCBE|A|A|A|C|C|C|1|1|A
+144|男|18~24岁|大学本科|D|DCBCDD|A|A|A|A|B|D|5|10|A
+145|男|18~24岁|大学本科|B|ACCEED|A|A|C|B|B|B|2|3|A
+146|男|18岁以下|初中及以下|B|BACECC|C|B|C|B|B|D|3|0|A
+147|女|25~30岁|大学本科|C|AEAEAB|A|A|B|A|B|B|2|1|C
+148|女|31~40岁|初中及以下|D|CEAEDB|A|A|A|C|B|B|5|2|B
+149|男|41~50岁|大学本科|A|CDCEAB|B|A|B|A|B|B|1|9|A
+150|女|25~30岁|初中及以下|D|ACCDBE|B|A|B|A|B|B|5|7|A
+151|女|41~50岁|硕士|C|BCDEAA|A|A|C|A|A|B|4|7|A
+152|女|25~30岁|硕士|A|EAABEE|C|B|B|B|D|B|5|3|A
+153|男|41~50岁|大学本科|C|DBEBAA|A|A|A|C|B|B|5|8|A
+154|男|61岁及以上|大学专科|B|ACABAC|A|A|B|B|B|C|2|9|D
+155|男|18岁以下|大学本科|B|CEACCB|A|A|B|B|B|B|2|7|A`;
+
+/* ---------------- 数据解析 ---------------- */
+const SPEED_LABEL = {A:&#x27;原速&#x27;,B:&#x27;1.25×&#x27;,C:&#x27;1.5×&#x27;,D:&#x27;1.75×&#x27;,E:&#x27;2.0×+&#x27;};
+const FREQ_LABEL  = {A:&#x27;基本原速&#x27;,B:&#x27;偶尔微调&#x27;,C:&#x27;多数主动&#x27;,D:&#x27;几乎总是&#x27;};
+const WATCH_LABEL = {A:&#x27;完整看完&#x27;,B:&#x27;只看部分&#x27;,C:&#x27;未看/随意&#x27;};
+const SELF_LABEL  = {A:&#x27;原速&#x27;,B:&#x27;1.5×&#x27;,C:&#x27;2.0×&#x27;};
+const REASON_LABEL= {A:&#x27;内容慢/冗余&#x27;,B:&#x27;注意力适配快节奏&#x27;,C:&#x27;日程紧凑&#x27;,D:&#x27;追求效率&#x27;,E:&#x27;群体习惯&#x27;,F:&#x27;固定模式&#x27;,G:&#x27;其他&#x27;};
+const TIME_LABEL  = {A:&#x27;线上休闲&#x27;,B:&#x27;线上学习工作&#x27;,C:&#x27;线上社交&#x27;,D:&#x27;线下休闲&#x27;,E:&#x27;线下事务&#x27;,F:&#x27;线下社交&#x27;,G:&#x27;无固定安排&#x27;,H:&#x27;其他&#x27;};
+const TIER_LABEL  = [&#x27;原速&#x27;,&#x27;1.25–1.5×&#x27;,&#x27;1.75–2.0×&#x27;];
+const tierOf = ch =&gt; ch===&#x27;A&#x27; ? 0 : (ch===&#x27;B&#x27;||ch===&#x27;C&#x27;) ? 1 : 2;
+
+const PEOPLE = RAW.trim().split(&#x27;\n&#x27;).map(line=&gt;{
+  const p = line.split(&#x27;|&#x27;);
+  const speeds = p[5].split(&#x27;&#x27;);
+  const cnt = {A:0,B:0,C:0,D:0,E:0};
+  speeds.forEach(ch=&gt;cnt[ch]++);
+  const exactMode = [&#x27;A&#x27;,&#x27;B&#x27;,&#x27;C&#x27;,&#x27;D&#x27;,&#x27;E&#x27;].reduce((best,ch)=&gt; cnt[ch]&gt;=cnt[best] ? ch : best, &#x27;A&#x27;);
+  const tc = [0,0,0];
+  speeds.forEach(ch=&gt;tc[tierOf(ch)]++);
+  const tier = [0,1,2].reduce((best,i)=&gt; tc[i]&gt;=tc[best] ? i : best, 0);
+  return {
+    id:+p[0], gender:p[1], age:p[2], edu:p[3], freq:p[4], speeds,
+    exactMode, exactLabel:SPEED_LABEL[exactMode], tier, modeLabel:TIER_LABEL[tier],
+    reason:p[6], watched:p[7], selfSpeed:p[8],
+    q23:p[9], q24:p[10], q25:p[11], empathy:+p[12], expect:+p[13], freedTime:p[14]
+  };
+});
+const ORDER = PEOPLE.map((_,i)=&gt;i).sort((a,b)=&gt;
+  (PEOPLE[a].freq===&#x27;A&#x27;?1:0)-(PEOPLE[b].freq===&#x27;A&#x27;?1:0) || PEOPLE[a].id-PEOPLE[b].id);
+
+/* ---------------- 建格子 ---------------- */
+const grid = document.getElementById(&#x27;grid&#x27;);
+const tip = document.getElementById(&#x27;tip&#x27;);
+const layout = document.getElementById(&#x27;layout&#x27;);
+const side = document.getElementById(&#x27;side&#x27;);
+let mode = &#x27;freq&#x27;, selected = -1;
+
+function draw(){
+  grid.innerHTML = ORDER.map(idx=&gt;{
+    const p = PEOPLE[idx];
+    let cls=&#x27;cell&#x27;;
+    if(mode===&#x27;freq&#x27;) cls += p.freq===&#x27;A&#x27; ? &#x27; outline&#x27; : &#x27;&#x27;;
+    else cls += &#x27; tier&#x27;+p.tier;
+    if(idx===selected) cls += &#x27; active&#x27;;
+    return `&lt;div class=&quot;${cls}&quot; data-idx=&quot;${idx}&quot; title=&quot;&quot;&gt;&lt;/div&gt;`;
+  }).join(&#x27;&#x27;) + &#x27;&lt;div class=&quot;blank&quot;&gt;&lt;/div&gt;&#x27;;
+  grid.querySelectorAll(&#x27;.cell&#x27;).forEach(c=&gt;{
+    const p = PEOPLE[+c.dataset.idx];
+    c.addEventListener(&#x27;mouseenter&#x27;, e=&gt;showTip(p,e));
+    c.addEventListener(&#x27;mousemove&#x27;, e=&gt;placeTip(e.clientX,e.clientY));
+    c.addEventListener(&#x27;mouseleave&#x27;, ()=&gt;tip.classList.remove(&#x27;show&#x27;));
+    c.addEventListener(&#x27;click&#x27;, ()=&gt;select(+c.dataset.idx));
+  });
+  updateStats();
+}
+function updateStats(){
+  const big=document.getElementById(&#x27;big&#x27;), stat=document.getElementById(&#x27;statline&#x27;), leg=document.getElementById(&#x27;legend&#x27;);
+  if(mode===&#x27;freq&#x27;){
+    const n=PEOPLE.filter(p=&gt;p.freq!==&#x27;A&#x27;).length;
+    big.innerHTML = `${Math.round(n/PEOPLE.length*100)}&lt;small&gt;%&lt;/small&gt;`;
+    stat.innerHTML = `${n} / ${PEOPLE.length}　·　按 Q7 自述，${PEOPLE.length-n} 人基本保持原速&lt;br&gt;样本为便利抽样，不宜外推总体`;
+    leg.innerHTML = `&lt;div&gt;&lt;i class=&quot;f&quot;&gt;&lt;/i&gt;会调节倍速　${n} 人&lt;/div&gt;&lt;div&gt;&lt;i&gt;&lt;/i&gt;基本原速　${PEOPLE.length-n} 人&lt;/div&gt;`;
+    document.getElementById(&#x27;hint&#x27;).textContent=&#x27;一个方块 = 一个人　·　点开方块，看 TA 的情况&#x27;;
+  }else{
+    const n0=PEOPLE.filter(p=&gt;p.tier===0).length, n1=PEOPLE.filter(p=&gt;p.tier===1).length, n2=PEOPLE.filter(p=&gt;p.tier===2).length;
+    big.innerHTML = `${Math.round((n1+n2)/PEOPLE.length*100)}&lt;small&gt;%&lt;/small&gt;`;
+    stat.innerHTML = `最常档位分布　·　六场景速度的众数，并列取较高档&lt;br&gt;与「速度地图」使用同一组场景数据`;
+    leg.innerHTML = `&lt;div&gt;&lt;i&gt;&lt;/i&gt;原速　${n0} 人&lt;/div&gt;&lt;div&gt;&lt;i class=&quot;t1&quot;&gt;&lt;/i&gt;1.25–1.5×　${n1} 人&lt;/div&gt;&lt;div&gt;&lt;i class=&quot;t2&quot;&gt;&lt;/i&gt;1.75–2.0×　${n2} 人&lt;/div&gt;`;
+    document.getElementById(&#x27;hint&#x27;).textContent=&#x27;同一组格子重新着色　·　点开方块，看 TA 的情况&#x27;;
+  }
+}
+
+/* ---------------- 悬停 ---------------- */
+function showTip(p,e){
+  tip.innerHTML = `&lt;div class=&quot;th&quot;&gt;记录 ${String(p.id).padStart(3,&#x27;0&#x27;)}&lt;/div&gt;
+    &lt;div class=&quot;tr&quot;&gt;&lt;span&gt;年龄&lt;/span&gt;&lt;b&gt;${p.age}&lt;/b&gt;&lt;/div&gt;
+    &lt;div class=&quot;tr&quot;&gt;&lt;span&gt;性别&lt;/span&gt;&lt;b&gt;${p.gender}&lt;/b&gt;&lt;/div&gt;
+    &lt;div class=&quot;tr&quot;&gt;&lt;span&gt;学历&lt;/span&gt;&lt;b&gt;${p.edu}&lt;/b&gt;&lt;/div&gt;
+    &lt;div class=&quot;tr&quot;&gt;&lt;span&gt;最常档位&lt;/span&gt;&lt;b&gt;${p.modeLabel}&lt;/b&gt;&lt;/div&gt;`;
+  tip.classList.add(&#x27;show&#x27;);
+  placeTip(e.clientX,e.clientY);
+}
+function placeTip(x,y){
+  const w=tip.offsetWidth,h=tip.offsetHeight;
+  let L=x+14,T=y+14;
+  if(L+w&gt;innerWidth-10) L=x-w-14;
+  if(T+h&gt;innerHeight-10) T=y-h-14;
+  tip.style.left=Math.max(8,L)+&#x27;px&#x27;;tip.style.top=Math.max(8,T)+&#x27;px&#x27;;
+}
+
+/* ---------------- 点击：右侧窄面板 ---------------- */
+function select(idx){
+  selected = idx;
+  const p=PEOPLE[idx];
+  draw();
+  layout.classList.add(&#x27;open&#x27;);
+  document.getElementById(&#x27;sideId&#x27;).textContent=`记录 ${String(p.id).padStart(3,&#x27;0&#x27;)}`;
+  const correct=[p.q23,p.q24,p.q25].filter(v=&gt;v===&#x27;B&#x27;).length;
+  const seq=p.speeds.map(ch=&gt;SPEED_LABEL[ch]).join(&#x27; / &#x27;);
+  document.getElementById(&#x27;sideBody&#x27;).innerHTML=`
+    &lt;p class=&quot;pline&quot;&gt;&lt;b&gt;档位 / SPEED&lt;/b&gt;最常 &lt;span&gt;${p.modeLabel}&lt;/span&gt;；五档众数 ${p.exactLabel}&lt;br&gt;六场景：${seq}&lt;/p&gt;
+    &lt;p class=&quot;pline&quot;&gt;&lt;b&gt;行为 / BEHAVIOR&lt;/b&gt;倍速频率 &lt;span&gt;${FREQ_LABEL[p.freq]}&lt;/span&gt;；${WATCH_LABEL[p.watched]}；自选 &lt;span&gt;${SELF_LABEL[p.selfSpeed]}&lt;/span&gt;&lt;br&gt;调快首因：${p.reason===&#x27;-&#x27;?&#x27;未作答&#x27;:REASON_LABEL[p.reason]}；省时去向：${p.freedTime===&#x27;-&#x27;?&#x27;未填&#x27;:TIME_LABEL[p.freedTime]}&lt;/p&gt;
+    &lt;p class=&quot;pline&quot;&gt;&lt;b&gt;读数 / OUTCOME&lt;/b&gt;知识题 &lt;span&gt;${correct}/3&lt;/span&gt; 正确；共情 &lt;span&gt;${p.empathy}/5&lt;/span&gt;；体验预期 &lt;span&gt;${p.expect}/10&lt;/span&gt;&lt;/p&gt;`;
+  document.querySelector(&#x27;.gridwrap&#x27;).scrollIntoView({behavior:&#x27;smooth&#x27;,block:&#x27;nearest&#x27;});
+}
+document.getElementById(&#x27;close&#x27;).onclick=()=&gt;{
+  selected=-1;layout.classList.remove(&#x27;open&#x27;);draw();
+};
+addEventListener(&#x27;keydown&#x27;,e=&gt;{if(e.key===&#x27;Escape&#x27;&amp;&amp;selected&gt;=0){selected=-1;layout.classList.remove(&#x27;open&#x27;);draw();}});
+
+document.querySelectorAll(&#x27;#seg button&#x27;).forEach(b=&gt;{
+  b.onclick=()=&gt;{
+    document.querySelectorAll(&#x27;#seg button&#x27;).forEach(x=&gt;x.classList.remove(&#x27;on&#x27;));
+    b.classList.add(&#x27;on&#x27;);mode=b.dataset.mode;draw();
+  };
+});
+draw();
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+" title="155 份问卷单元图：悬停看一个人，点击展开其变量" loading="lazy" style="height:820px"></iframe>
+      </div>
+      <p class="embed-src">交互提示：悬停任一格看这个人的年龄、性别、学历与最常档位；点击可在右侧展开窄面板。下方切片按钮按最常档位重新着色。</p>
+    </div>
+  </article>
+
+  <article class="item" id="s2">
+    <div class="item-row fold" role="button" tabindex="0" aria-expanded="true">
+      <span class="item-no">02</span><span class="item-name">为什么总忍不住开倍速？一边是剧太水，一边是人太急</span>
+      <span class="leader"></span><span class="price">¥ 1.50</span>
+    </div>
+    <div class="item-body">
+      <p>倍速能变成全民习惯，从来不是单方面的原因——一边是内容越做越「水」，一边是时间越来越赶，两头一挤，大家自然就按下了加速键。</p>
+      <p>从内容这边说，「节奏拖、水分多」是出现次数最多的理由：六道原因题合计 1883 人次里，这一项被选中 456 人次（24.2%）；按人算，91.0%（141/155）至少在一个场景里勾过它。大家也不只是调快，还会直接绕过去：63.9%（99/155）拖进度条跳转，55.5%（86/155）借助 AI 总结、文字摘要抓重点。</p>
+      <p>从观众这边看，现实的时间压力同样在推：74.2%（115/155）至少一次选了「现实生活日程紧凑」，71.6%（111/155）承认自己追求「短时间内吸收大量信息」的高效感。群体习惯（63.2%）和长期形成的固定模式（74.8%）也占了不小比重——倍速最初是主动选择的功能，久了就成了下意识的动作。</p>
+      <div class="embed">
+        <div class="embed-cap"><span>FIG. 02 / 六类调速原因，按人次排序——「效率」只排第五</span><a href="#" class="open-fig" data-fig="fig2">↗ 独立打开</a></div>
+        <iframe id="fig2" srcdoc="&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;zh-CN&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;
+&lt;title&gt;快，不是为了快&lt;/title&gt;
+&lt;style&gt;
+:root{
+  --paper:#FBF7F2; --ink:#6B2029; --wine:#6B2029; --plum:#95525A; --mauve:#8A7A83;
+  --line:#DED4CE; --muted:#9B8A86; --faint:#B9AAA5;
+  --serif:&quot;Songti SC&quot;,&quot;Noto Serif CJK SC&quot;,&quot;Source Han Serif SC&quot;,Georgia,serif;
+  --mono:&quot;IBM Plex Mono&quot;,&quot;SFMono-Regular&quot;,Consolas,&quot;Courier New&quot;,monospace;
+  --sans:&quot;PingFang SC&quot;,&quot;Microsoft YaHei&quot;,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;padding:56px 32px 40px;background:var(--paper);color:var(--ink);
+  font-family:var(--sans);-webkit-font-smoothing:antialiased}
+.sheet{max-width:960px;margin:0 auto}
+.kicker{font:500 9px/1.4 var(--mono);letter-spacing:.24em;color:var(--muted)}
+h1{font-family:var(--serif);font-size:40px;font-weight:600;letter-spacing:.09em;margin:13px 0 10px}
+.sub{font-size:12px;line-height:1.8;letter-spacing:.05em;color:#8A7875;margin:0}
+.rule{height:1px;background:var(--line);margin:24px 0 30px}
+
+.head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:16px}
+.head .h{font:500 10px var(--sans);letter-spacing:.06em;color:#6B5E5C}
+.head .u{font:9px var(--mono);letter-spacing:.08em;color:#A69792}
+.replay{font:9px var(--mono);letter-spacing:.08em;color:#A69792;background:none;border:0;
+  cursor:pointer;padding:2px 0 2px 12px}
+.replay:hover{color:var(--ink)}
+
+.chart{position:relative;padding-right:150px}
+.row{display:flex;align-items:center;gap:14px;margin:0 0 20px}
+.row .lab{width:158px;flex:none;font-size:11px;line-height:1.5;color:#6B5E5C;letter-spacing:.02em;text-align:right}
+.row .track{position:relative;flex:1 1 auto;height:22px}
+.row .bar{position:absolute;left:0;top:5px;height:12px;width:0;border-radius:0 2px 2px 0;
+  background:rgba(0,0,0,.08);transition:width .5s ease-out,background-color .2s ease}
+.row .val{position:absolute;top:2px;font:500 12px var(--mono);color:#6B5E5C;
+  opacity:0;transition:opacity .25s ease;white-space:nowrap}
+.row .val.on{opacity:1}
+
+/* 旁注：染色结束后才淡入 */
+.note{position:absolute;right:0;top:179px;transform:translateY(-50%);
+  width:136px;font-family:var(--serif);font-size:13px;line-height:1.6;letter-spacing:.04em;
+  color:var(--ink);opacity:0;transition:opacity .5s ease;pointer-events:none}
+.note.show{opacity:1}
+.note .arrow{font-family:var(--mono);font-size:15px;color:var(--wine);margin-right:5px}
+
+.tail{margin-top:26px;border-top:1px solid var(--line);padding-top:18px}
+.tail p{font-size:11.5px;line-height:2;letter-spacing:.03em;color:#6B5E5C;margin:0 0 7px}
+.foot{margin:32px 0 0;padding-top:13px;border-top:1px solid var(--line);
+  font:9px/1.9 var(--mono);letter-spacing:.04em;color:#A69792;display:flex;
+  justify-content:space-between;gap:20px;flex-wrap:wrap}
+.wm{font-family:var(--serif);font-size:19px;letter-spacing:.08em;color:rgba(107,32,41,.11)}
+
+@media(max-width:720px){
+  body{padding:34px 16px 30px}
+  h1{font-size:30px}
+  .chart{padding-right:0;padding-bottom:56px}
+  .row{gap:9px;margin-bottom:17px}
+  .row .lab{width:96px;font-size:9.5px;line-height:1.4}
+  .row .val{font-size:10px}
+  .note{top:auto;bottom:0;left:0;right:auto;width:100%;transform:none;text-align:right}
+}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;main class=&quot;sheet&quot;&gt;
+  &lt;div class=&quot;kicker&quot;&gt;DATA / 06 REASONS / 1883 PERSON-TIMES&lt;/div&gt;
+  &lt;h1&gt;快，不是为了快&lt;/h1&gt;
+  &lt;p class=&quot;sub&quot;&gt;问了六道「为什么调倍速」，把六类理由按被选次数排成一列。排第一的不是没时间，排第五的才是「追求效率」。&lt;/p&gt;
+  &lt;div class=&quot;rule&quot;&gt;&lt;/div&gt;
+
+  &lt;div class=&quot;head&quot;&gt;
+    &lt;span class=&quot;h&quot;&gt;六类原因 · 被选人次&lt;/span&gt;
+    &lt;span&gt;&lt;span class=&quot;u&quot;&gt;N = 155&lt;/span&gt;&lt;button class=&quot;replay&quot; id=&quot;replay&quot; type=&quot;button&quot;&gt;↺ 重播&lt;/button&gt;&lt;/span&gt;
+  &lt;/div&gt;
+
+  &lt;div class=&quot;chart&quot; id=&quot;chart&quot;&gt;
+    &lt;div class=&quot;note&quot; id=&quot;note&quot;&gt;&lt;span class=&quot;arrow&quot;&gt;←&lt;/span&gt;效率只排第五&lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;div class=&quot;tail&quot;&gt;
+    &lt;p&gt;六道场景题合计 1883 人次（排除「其他」），456 人次指向「内容节奏慢、冗余多」，占 24.2%。&lt;/p&gt;
+    &lt;p&gt;「追求高效接收」只有 248 人次，落在第五位——被反复按下的那根滑块，更多是在回应内容和注意力，而不是日程表。&lt;/p&gt;
+  &lt;/div&gt;
+
+  &lt;div class=&quot;foot&quot;&gt;
+    &lt;span&gt;六类原因为六道场景题的多选汇总，一人可在不同场景重复选择同一原因&lt;/span&gt;
+    &lt;span class=&quot;wm&quot;&gt;VISUAL SAMPLE&lt;/span&gt;
+  &lt;/div&gt;
+&lt;/main&gt;
+
+&lt;script&gt;
+const DATA = [
+  {label:&#x27;内容节奏慢、冗余多&#x27;,   n:456, group:0},
+  {label:&#x27;注意力适配快叙事&#x27;,     n:402, group:1},
+  {label:&#x27;现实日程紧凑&#x27;,         n:319, group:1},
+  {label:&#x27;长期形成的观看习惯&#x27;,   n:276, group:2},
+  {label:&#x27;追求高效接收&#x27;,         n:248, group:0},
+  {label:&#x27;受群体习惯影响&#x27;,       n:182, group:2}
+];
+const COLORS = [&#x27;#6B2029&#x27;,&#x27;#95525A&#x27;,&#x27;#8A7A83&#x27;]; // 内容侧 / 观众端 / 习惯类
+const MAX = Math.max.apply(null, DATA.map(d=&gt;d.n));
+const chart = document.getElementById(&#x27;chart&#x27;);
+const note = document.getElementById(&#x27;note&#x27;);
+const rows = [];
+let timers = [];
+
+DATA.forEach(function(d){
+  const row = document.createElement(&#x27;div&#x27;);
+  row.className = &#x27;row&#x27;;
+  row.innerHTML = &#x27;&lt;div class=&quot;lab&quot;&gt;&#x27;+d.label+&#x27;&lt;/div&gt;&#x27;+
+    &#x27;&lt;div class=&quot;track&quot;&gt;&lt;div class=&quot;bar&quot;&gt;&lt;/div&gt;&lt;div class=&quot;val&quot;&gt;&#x27;+d.n+&#x27;&lt;/div&gt;&lt;/div&gt;&#x27;;
+  chart.insertBefore(row, note);
+  const bar = row.querySelector(&#x27;.bar&#x27;);
+  const val = row.querySelector(&#x27;.val&#x27;);
+  val.style.left = (d.n/MAX*100) + &#x27;%&#x27;;
+  rows.push({bar:bar, val:val, group:d.group});
+});
+
+// 旁注对齐第五行（追求高效 248）的垂直中心，让箭头准确指向它
+function alignNote(){
+  if(window.innerWidth &lt;= 720){ note.style.top = &#x27;&#x27;; return; }
+  const row = chart.querySelectorAll(&#x27;.row&#x27;)[4];
+  if(!row) return;
+  const r = row.getBoundingClientRect(), c = chart.getBoundingClientRect();
+  note.style.top = (r.top - c.top + r.height/2) + &#x27;px&#x27;;
+}
+alignNote();
+window.addEventListener(&#x27;resize&#x27;, alignNote);
+
+function clearTimers(){ timers.forEach(clearTimeout); timers = []; }
+function at(ms, fn){ timers.push(setTimeout(fn, ms)); }
+
+function play(){
+  clearTimers();
+  // 归零
+  rows.forEach(function(r){
+    r.bar.style.transition = &#x27;none&#x27;;
+    r.bar.style.width = &#x27;0&#x27;;
+    r.bar.style.backgroundColor = &#x27;rgba(0,0,0,.08)&#x27;;
+    r.val.classList.remove(&#x27;on&#x27;);
+  });
+  note.classList.remove(&#x27;show&#x27;);
+  void chart.offsetWidth; // 强制回流，让归零生效
+
+  // 第一遍：六条依次长出，每条 500ms，间隔 120ms
+  rows.forEach(function(r,i){
+    at(30 + i*120, function(){
+      r.bar.style.transition = &#x27;width .5s ease-out, background-color .2s ease&#x27;;
+      r.bar.style.width = (DATA[i].n/MAX*100) + &#x27;%&#x27;;
+      at(220, function(){ r.val.classList.add(&#x27;on&#x27;); });
+    });
+  });
+
+  const growEnd = 30 + 5*120 + 500; // 最后一条结束
+
+  // 第二遍：按组依次染色，共 600ms（每组 200ms）
+  const order = [0,1,2];
+  order.forEach(function(g,gi){
+    at(growEnd + 60 + gi*200, function(){
+      rows.forEach(function(r){ if(r.group===g) r.bar.style.backgroundColor = COLORS[g]; });
+    });
+  });
+
+  // 染色结束后旁注才淡入，且只出现一次
+  at(growEnd + 60 + 3*200, function(){ note.classList.add(&#x27;show&#x27;); });
+}
+document.getElementById(&#x27;replay&#x27;).addEventListener(&#x27;click&#x27;, play);
+play();
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+" title="六类调速原因人次条形图，两段式动画" loading="lazy" style="height:640px"></iframe>
+      </div>
+      <p class="embed-src">动画说明：六条先以灰色长出，再按内容侧 / 观众端 / 习惯类依次染色，最后才出现旁注。</p>
+    </div>
+  </article>
+
+  <article class="item" id="s3">
+    <div class="item-row fold" role="button" tabindex="0" aria-expanded="true">
+      <span class="item-no">03</span><span class="item-name">开倍速「省」的时间，其实早就打了折</span>
+      <span class="leader"></span><span class="price">¥ 2.00</span>
+    </div>
+    <div class="item-body">
+      <p>我们总盯着省下来的那几分钟，却很少算速度带来的损耗。播放速度越调越高，我们接收信息的质量、看内容的情感体验，其实都在跟着打折扣。</p>
+      <div class="subitem">
+        <div class="item-row fold" role="button" tabindex="0" aria-expanded="true">
+          <span class="item-no">1、</span><span class="item-name">知识类内容：2 倍速下，正确率只掉了 2.5 个百分点</span>
+          <span class="leader"></span><span class="price">¥ 2.00</span>
+        </div>
+        <div class="item-body">
+          <p>认知心理学的研究早就证实：人脑处理视听信息是有速度阈值的，一旦超出舒适区间，大脑就只能抓住最表层的信息，没法做深度理解，也留不下长期记忆。</p>
+          <p>有研究数据显示：播放速度提到 1.5 倍时，人对细节信息的记忆留存率，比原速下降了 23%；到 2.0 倍速的时候，对核心知识点的理解准确率会下降近 35%。</p>
+          <p>但在我们自己的小实验里，结果没那么戏剧化。按受访者观看这条视频时自选的速度分组，原速组（38 人）三道知识题的平均正确率是 62.3%，1.5× 组（54 人）也是 62.3%，2.0× 组（63 人）是 59.8%——从原速到 2.0×，只差 2.5 个百分点，统计上并不显著。速度上去了，脑子并没有跟着「关机」。</p>
+          <p>2.0× 组里 69.8%（44/63）至少答错了一道题，和原速组的 68.4% 几乎一样。真正随速度明显变化的，是「有没有看完」——这件事，下面这张图会讲得更清楚。</p>
+        </div>
+      </div>
+      <div class="subitem">
+        <div class="item-row fold" role="button" tabindex="0" aria-expanded="true">
+          <span class="item-no">2、</span><span class="item-name">剧情类内容：速度越快，越难被打动</span>
+          <span class="leader"></span><span class="price">¥ 1.75</span>
+        </div>
+        <div class="item-body">
+          <p>如果说知识类内容的损耗，还能靠「抓重点」勉强补回来，那叙事类内容的情感价值，在倍速里被稀释得更明显。</p>
+          <p>有实证研究发现，随着倍速提高，观众对剧情的情绪共情得分会明显下降：1.5 倍速下，对角色情绪的共情程度比原速低了 18.2%；到 2.0 倍速，整体的沉浸感降幅超过了 40%。高倍速状态下，观众只能勉强跟上剧情走向，镜头语言、配乐氛围、演员的微表情这些细节全被压缩了，故事的感染力自然大打折扣。</p>
+          <p>我们的调研里，原速观看者的体验满意度平均 5.39 分（10 分制，n=38），1.5× 组 5.22 分（n=54），2.0× 组 5.11 分（n=63）。三组只差 0.28 分——说不上「打了折」，但也没有因为更快而更满足。共情量表（5 分制）也是同样的方向：3.34 / 3.06 / 3.02。</p>
+        </div>
+      </div>
+      <div class="embed">
+        <div class="embed-cap"><span>FIG. 03 / 一条倍速滑块串起两图：理解没怎么变，看完的比例在掉</span><a href="#" class="open-fig" data-fig="fig3">↗ 独立打开</a></div>
+        <iframe id="fig3" srcdoc="&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;zh-CN&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;
+&lt;title&gt;变的不是脑子，是耐心&lt;/title&gt;
+&lt;style&gt;
+:root{
+  --paper:#FBF7F2; --ink:#6B2029; --ink-soft:#95525A; --line:#DED4CE;
+  --muted:#9B8A86; --card:#FFFDF9; --faint:#B9AAA5;
+  --serif:&quot;Songti SC&quot;,&quot;Noto Serif CJK SC&quot;,&quot;Source Han Serif SC&quot;,Georgia,serif;
+  --mono:&quot;IBM Plex Mono&quot;,&quot;SFMono-Regular&quot;,Consolas,&quot;Courier New&quot;,monospace;
+  --sans:&quot;PingFang SC&quot;,&quot;Microsoft YaHei&quot;,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;padding:54px 32px 40px;background:var(--paper);color:var(--ink);
+  font-family:var(--sans);-webkit-font-smoothing:antialiased}
+.sheet{max-width:1000px;margin:0 auto}
+.kicker{font:500 9px/1.4 var(--mono);letter-spacing:.24em;color:var(--muted)}
+h1{font-family:var(--serif);font-size:40px;font-weight:600;letter-spacing:.09em;line-height:1.3;margin:13px 0 10px}
+.sub{font-size:12px;line-height:1.8;letter-spacing:.05em;color:#8A7875;margin:0}
+.rule{height:1px;background:var(--line);margin:24px 0 30px}
+
+.charts{display:grid;grid-template-columns:1fr 1fr;gap:44px}
+.chart-head{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin-bottom:2px}
+.chart-head h2{font:500 10px var(--sans);letter-spacing:.06em;color:#6B5E5C;margin:0 0 2px}
+.big{font-family:var(--serif);font-size:34px;line-height:1;color:var(--ink);white-space:nowrap}
+.big small{font-family:var(--mono);font-size:12px;margin-left:3px;color:var(--ink-soft)}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.stat{font:9px/1.7 var(--mono);color:#A69792;margin:2px 0 0;letter-spacing:.03em}
+
+/* 滑块 */
+.slider-wrap{margin:8px 0 0;padding:20px 0 18px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.rate-now{text-align:center;font-family:var(--serif);font-size:21px;letter-spacing:.06em;color:var(--ink);margin-bottom:11px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:2px;background:var(--line);
+  outline:none;margin:0;cursor:pointer}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:15px;height:15px;border-radius:50%;
+  background:var(--ink);border:3px solid var(--paper);box-shadow:0 0 0 1px var(--ink);cursor:grab}
+input[type=range]::-webkit-slider-thumb:active{cursor:grabbing}
+input[type=range]::-moz-range-thumb{width:11px;height:11px;border-radius:50%;background:var(--ink);
+  border:3px solid var(--paper);box-shadow:0 0 0 1px var(--ink);cursor:grab}
+.ticks{display:flex;justify-content:space-between;margin-top:9px}
+.ticks button{font:10px var(--mono);letter-spacing:.04em;color:#9A8B87;background:none;border:0;
+  padding:4px 0;cursor:pointer;transition:.16s}
+.ticks button:hover,.ticks button.on{color:var(--ink)}
+.slider-hint{text-align:center;font:9px var(--mono);letter-spacing:.06em;color:#A89792;margin:9px 0 0}
+
+.caption{margin-top:22px}
+.caption p{font-size:11.5px;line-height:2;letter-spacing:.03em;color:#6B5E5C;margin:0 0 7px}
+.caption .key{font-family:var(--serif);font-size:13px;color:var(--ink);margin-top:13px}
+.foot{margin:32px 0 0;padding-top:13px;border-top:1px solid var(--line);
+  font:9px/1.9 var(--mono);letter-spacing:.04em;color:#A69792;display:flex;
+  justify-content:space-between;gap:20px;flex-wrap:wrap}
+.wm{font-family:var(--serif);font-size:19px;letter-spacing:.08em;color:rgba(107,32,41,.11)}
+
+@media(max-width:760px){
+  body{padding:34px 16px 30px}
+  h1{font-size:30px}
+  .charts{grid-template-columns:1fr;gap:32px}
+  .big{font-size:28px}
+  .slider-wrap{margin-top:28px}
+}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;main class=&quot;sheet&quot;&gt;
+  &lt;div class=&quot;kicker&quot;&gt;DATA / 03 GROUPS / SAME AXIS&lt;/div&gt;
+  &lt;h1&gt;变的不是脑子&lt;br&gt;是耐心&lt;/h1&gt;
+  &lt;p class=&quot;sub&quot;&gt;同一段内容、同一套题，三组人只差播放速度。左图三点几乎齐平，右图一路下坠。&lt;/p&gt;
+  &lt;div class=&quot;rule&quot;&gt;&lt;/div&gt;
+
+  &lt;div class=&quot;charts&quot;&gt;
+    &lt;div class=&quot;chart&quot;&gt;
+      &lt;div class=&quot;chart-head&quot;&gt;&lt;h2&gt;知识题正确率（三题平均）&lt;/h2&gt;&lt;div class=&quot;big&quot; id=&quot;valL&quot;&gt;62.3&lt;small&gt;%&lt;/small&gt;&lt;/div&gt;&lt;/div&gt;
+      &lt;svg id=&quot;svgL&quot; viewBox=&quot;0 0 420 330&quot; role=&quot;img&quot; aria-label=&quot;知识题正确率折线图&quot;&gt;&lt;/svg&gt;
+      &lt;p class=&quot;stat&quot;&gt;p 值均 &amp;gt; 0.34，差异不显著&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;chart&quot;&gt;
+      &lt;div class=&quot;chart-head&quot;&gt;&lt;h2&gt;完播率&lt;/h2&gt;&lt;div class=&quot;big&quot; id=&quot;valR&quot;&gt;86.8&lt;small&gt;%&lt;/small&gt;&lt;/div&gt;&lt;/div&gt;
+      &lt;svg id=&quot;svgR&quot; viewBox=&quot;0 0 420 330&quot; role=&quot;img&quot; aria-label=&quot;完播率折线图&quot;&gt;&lt;/svg&gt;
+      &lt;p class=&quot;stat&quot;&gt;χ² = 9.119，p = 0.011（df = 2）&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;div class=&quot;slider-wrap&quot;&gt;
+    &lt;div class=&quot;rate-now&quot; id=&quot;rateNow&quot;&gt;1.0×&lt;/div&gt;
+    &lt;input id=&quot;slider&quot; type=&quot;range&quot; min=&quot;1&quot; max=&quot;2&quot; step=&quot;0.01&quot; value=&quot;1&quot; aria-label=&quot;播放速度&quot;&gt;
+    &lt;div class=&quot;ticks&quot; id=&quot;ticks&quot;&gt;
+      &lt;button data-v=&quot;1&quot; class=&quot;on&quot;&gt;1.0×&lt;/button&gt;
+      &lt;button data-v=&quot;1.5&quot;&gt;1.5×&lt;/button&gt;
+      &lt;button data-v=&quot;2&quot;&gt;2.0×&lt;/button&gt;
+    &lt;/div&gt;
+    &lt;p class=&quot;slider-hint&quot;&gt;拖动滑块，松手停在 1.0 / 1.5 / 2.0&lt;/p&gt;
+  &lt;/div&gt;
+
+  &lt;div class=&quot;caption&quot;&gt;
+    &lt;p&gt;两图共用同一条 0–100 纵轴。左边的「平」是数据长出来的，不是把刻度放大画出来的。&lt;/p&gt;
+    &lt;p class=&quot;key&quot;&gt;28.1 个百分点，只出现在「看完」这一件事上。&lt;/p&gt;
+  &lt;/div&gt;
+
+  &lt;div class=&quot;foot&quot;&gt;
+    &lt;span&gt;N = 38 / 54 / 63　·　正确率为 Q23–Q25 三题平均　·　完播率按完整观看计数&lt;/span&gt;
+    &lt;span class=&quot;wm&quot;&gt;VISUAL SAMPLE&lt;/span&gt;
+  &lt;/div&gt;
+&lt;/main&gt;
+
+&lt;script&gt;
+const LEFT  = [62.3, 62.3, 59.8];
+const RIGHT = [86.8, 72.2, 58.7];
+const XS = [90, 223, 356];
+const TOP = 18, BOTTOM = 280;
+const yOf = v =&gt; BOTTOM - (v/100)*(BOTTOM-TOP);
+
+function build(svg, vals){
+  let s = &#x27;&#x27;;
+  for(let v=0; v&lt;=100; v+=20){
+    const y = yOf(v);
+    s += &#x27;&lt;line x1=&quot;42&quot; y1=&quot;&#x27;+y+&#x27;&quot; x2=&quot;404&quot; y2=&quot;&#x27;+y+&#x27;&quot; stroke=&quot;#EDE4DE&quot; stroke-width=&quot;1&quot;/&gt;&#x27;;
+    s += &#x27;&lt;text x=&quot;34&quot; y=&quot;&#x27;+(y+3.5)+&#x27;&quot; text-anchor=&quot;end&quot; font-family=&quot;IBM Plex Mono,monospace&quot; font-size=&quot;9&quot; fill=&quot;#B9AAA5&quot;&gt;&#x27;+v+&#x27;&lt;/text&gt;&#x27;;
+  }
+  const pts = XS.map((x,i)=&gt; x+&#x27;,&#x27;+yOf(vals[i])).join(&#x27; &#x27;);
+  s += &#x27;&lt;polyline points=&quot;&#x27;+pts+&#x27;&quot; fill=&quot;none&quot; stroke=&quot;#B9848B&quot; stroke-width=&quot;1.5&quot;/&gt;&#x27;;
+  XS.forEach((x,i)=&gt;{
+    s += &#x27;&lt;circle cx=&quot;&#x27;+x+&#x27;&quot; cy=&quot;&#x27;+yOf(vals[i])+&#x27;&quot; r=&quot;4&quot; fill=&quot;#FBF7F2&quot; stroke=&quot;#B9848B&quot; stroke-width=&quot;1.5&quot;/&gt;&#x27;;
+  });
+  [&#x27;原速&#x27;,&#x27;1.5×&#x27;,&#x27;2.0×&#x27;].forEach((t,i)=&gt;{
+    s += &#x27;&lt;text x=&quot;&#x27;+XS[i]+&#x27;&quot; y=&quot;302&quot; text-anchor=&quot;middle&quot; font-size=&quot;10&quot; fill=&quot;#8A7875&quot; font-family=&quot;PingFang SC,sans-serif&quot;&gt;&#x27;+t+&#x27;&lt;/text&gt;&#x27;;
+  });
+  s += &#x27;&lt;circle id=&quot;&#x27;+svg.id+&#x27;Halo&quot; cx=&quot;&#x27;+XS[0]+&#x27;&quot; cy=&quot;&#x27;+yOf(vals[0])+&#x27;&quot; r=&quot;10&quot; fill=&quot;#6B2029&quot; fill-opacity=&quot;0.08&quot; stroke=&quot;#6B2029&quot; stroke-width=&quot;1.8&quot;/&gt;&#x27;;
+  s += &#x27;&lt;circle id=&quot;&#x27;+svg.id+&#x27;Core&quot; cx=&quot;&#x27;+XS[0]+&#x27;&quot; cy=&quot;&#x27;+yOf(vals[0])+&#x27;&quot; r=&quot;2.6&quot; fill=&quot;#6B2029&quot;/&gt;&#x27;;
+  svg.innerHTML = s;
+}
+build(document.getElementById(&#x27;svgL&#x27;), LEFT);
+build(document.getElementById(&#x27;svgR&#x27;), RIGHT);
+
+function interp(t, vals){
+  if(t &lt;= 1.5) return vals[0] + (vals[1]-vals[0])*(t-1)/0.5;
+  return vals[1] + (vals[2]-vals[1])*(t-1.5)/0.5;
+}
+const slider = document.getElementById(&#x27;slider&#x27;);
+const ticks = Array.prototype.slice.call(document.querySelectorAll(&#x27;#ticks button&#x27;));
+const haloL = document.getElementById(&#x27;svgLHalo&#x27;), coreL = document.getElementById(&#x27;svgLCore&#x27;);
+const haloR = document.getElementById(&#x27;svgRHalo&#x27;), coreR = document.getElementById(&#x27;svgRCore&#x27;);
+
+function update(t){
+  const lv = interp(t, LEFT), rv = interp(t, RIGHT);
+  document.getElementById(&#x27;valL&#x27;).innerHTML = lv.toFixed(1) + &#x27;&lt;small&gt;%&lt;/small&gt;&#x27;;
+  document.getElementById(&#x27;valR&#x27;).innerHTML = rv.toFixed(1) + &#x27;&lt;small&gt;%&lt;/small&gt;&#x27;;
+  document.getElementById(&#x27;rateNow&#x27;).textContent = t.toFixed(2).replace(/0$/,&#x27;&#x27;) + &#x27;×&#x27;;
+  const x = XS[0] + (t-1)*(XS[2]-XS[0]);
+  [haloL, coreL].forEach(el=&gt;{ el.setAttribute(&#x27;cx&#x27;, x); el.setAttribute(&#x27;cy&#x27;, yOf(lv)); });
+  [haloR, coreR].forEach(el=&gt;{ el.setAttribute(&#x27;cx&#x27;, x); el.setAttribute(&#x27;cy&#x27;, yOf(rv)); });
+  // 左图「明暗变化」：数值越低，活动点晕圈越淡
+  haloL.setAttribute(&#x27;fill-opacity&#x27;, (0.08 - (62.3-lv)*0.016).toFixed(3));
+  ticks.forEach(b=&gt;b.classList.toggle(&#x27;on&#x27;, Math.abs(parseFloat(b.dataset.v)-t) &lt; 0.01));
+}
+slider.addEventListener(&#x27;input&#x27;, function(){ update(parseFloat(this.value)); });
+// 松手吸附到 1.0 / 1.5 / 2.0
+slider.addEventListener(&#x27;change&#x27;, function(){
+  const t = parseFloat(this.value);
+  const snap = [1, 1.5, 2].reduce((a,b)=&gt; Math.abs(b-t) &lt; Math.abs(a-t) ? b : a, 1);
+  this.value = snap;
+  update(snap);
+});
+ticks.forEach(b=&gt;b.addEventListener(&#x27;click&#x27;, function(){
+  slider.value = this.dataset.v;
+  update(parseFloat(this.dataset.v));
+}));
+update(1);
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+" title="正确率与完播率双折线图，1.0 到 2.0 倍速滑块联动" loading="lazy" style="height:780px"></iframe>
+      </div>
+      <p class="embed-src">交互提示：拖动滑块，松手停在 1.0× / 1.5× / 2.0×。两个数字直接换值，不做滚动计数。</p>
+    </div>
+  </article>
+
+  <article class="item" id="s4">
+    <div class="item-row fold" role="button" tabindex="0" aria-expanded="true">
+      <span class="item-no">04</span><span class="item-name">观众其实一点都不盲目：什么内容开多快，心里都有数</span>
+      <span class="leader"></span><span class="price">¥ 1.43</span>
+    </div>
+    <div class="item-body">
+      <p>总有人说开倍速是「浮躁」「不求甚解」，但调研数据告诉我们：观众根本不是盲目求快，反而针对不同内容，攒出了一套特别精细的调速策略。倍速本质上，其实是大家自己琢磨出来的时间分配方案。</p>
+      <p>六类内容的平均倍速集中在 1.35× 到 1.50× 之间，最大差距只有 0.15 倍。至少在一个场景里用过 2.0× 及以上的有 78.7%（122/155），但把 2.0× 作为这条视频自选速度的，是 40.6%（63/155）。多数人的舒适区，还是落在 1.25× 到 1.5× 之间。</p>
+      <p>说白了，大家根本不是追求「越快越好」，而是给不同价值的内容，匹配了不同权重的时间——没用的资讯快点过，重要的知识慢慢看；消遣的剧情提提速，走心的故事保原速。这笔时间账，普通人心里算得明白着呢。</p>
+      <div class="embed">
+        <div class="embed-cap"><span>FIG. 04 / 速度地图：六类内容 × 五档位，均速由档位加权得出</span><a href="#" class="open-fig" data-fig="fig4">↗ 独立打开</a></div>
+        <iframe id="fig4" srcdoc="&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;zh-CN&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;
+&lt;title&gt;速度地图 · 互动版&lt;/title&gt;
+&lt;style&gt;
+:root{
+  --paper:#FBF7F2;
+  --ink:#6B2029;
+  --ink-deep:#4A141B;
+  --muted:#93837F;
+  --line:#DCD2CC;
+  --card:#FFFDF9;
+  --mono:&quot;IBM Plex Mono&quot;,&quot;SFMono-Regular&quot;,Consolas,&quot;Courier New&quot;,monospace;
+  --serif:&quot;Songti SC&quot;,&quot;Noto Serif CJK SC&quot;,&quot;Source Han Serif SC&quot;,Georgia,serif;
+  --sans:&quot;PingFang SC&quot;,&quot;Microsoft YaHei&quot;,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--paper);color:var(--ink);
+  font-family:var(--sans);-webkit-font-smoothing:antialiased;
+  padding:64px 24px 48px;
+}
+.sheet{max-width:940px;margin:0 auto}
+
+/* ---------- 页头 ---------- */
+.kicker{font:500 9px/1.4 var(--mono);letter-spacing:.24em;color:var(--muted)}
+h1{font-family:var(--serif);font-size:42px;font-weight:600;letter-spacing:.06em;margin:14px 0 10px;color:var(--ink)}
+h2{font-size:13px;font-weight:400;letter-spacing:.14em;color:var(--ink-deep);margin:0 0 14px}
+.lede{font-size:11px;line-height:1.8;letter-spacing:.05em;color:var(--muted);margin:0}
+.legend{display:flex;align-items:center;gap:8px;justify-content:flex-end;margin:-16px 0 8px;font:10px var(--mono);color:var(--muted);letter-spacing:.08em}
+.legend i{width:22px;height:11px;display:block;border:1px solid rgba(107,32,41,.12)}
+.hint{
+  margin:22px 0 0;font:10px/1.8 var(--mono);letter-spacing:.06em;color:#A79692;
+  border-top:1px solid var(--line);padding-top:12px;display:flex;gap:20px;flex-wrap:wrap
+}
+.hint b{color:var(--ink);font-weight:500}
+
+.rule{height:1px;background:var(--line);margin:28px 0 34px}
+
+/* ---------- 表格 ---------- */
+.table{min-width:620px}
+.scroll{overflow-x:auto;padding-bottom:6px}
+.thead,.row{
+  display:grid;
+  grid-template-columns:150px repeat(5,1fr) 92px;
+  gap:3px;align-items:stretch;
+}
+.thead{margin-bottom:8px}
+.th{
+  font:10px/1.4 var(--mono);letter-spacing:.1em;color:#9B8B88;
+  text-align:center;padding:8px 2px 14px;position:relative;user-select:none
+}
+.th.corner{text-align:right;padding-right:14px;color:#B2A39F;font-size:9px}
+.colhead{cursor:pointer;transition:color .18s}
+.colhead:hover,.colhead.on{color:var(--ink)}
+.colhead:hover::after,.colhead.on::after{
+  content:&quot;&quot;;position:absolute;left:18%;right:18%;bottom:6px;height:1px;background:var(--ink)
+}
+.colhead .rank{position:absolute;top:0;right:10px;font-size:9px;color:var(--ink);opacity:0;transition:opacity .18s}
+.colhead.on .rank{opacity:1}
+.row{margin-bottom:3px;min-height:58px;will-change:transform}
+.rowlab{
+  display:flex;align-items:center;justify-content:flex-end;gap:10px;
+  padding:0 14px 0 8px;cursor:pointer;user-select:none;
+  border-right:1px solid transparent;transition:background .18s,border-color .18s
+}
+.rowlab .no{font:10px var(--mono);color:#B3A39F;letter-spacing:.06em}
+.rowlab .nm{font-size:12px;letter-spacing:.1em;color:#7E6A69;white-space:nowrap;transition:color .18s}
+.rowlab:hover,.row.hover .rowlab{background:rgba(107,32,41,.05);border-right-color:var(--ink)}
+.rowlab:hover .nm,.row.hover .rowlab .nm{color:var(--ink)}
+.cell{
+  display:flex;align-items:center;justify-content:center;
+  font:13px/1 var(--mono);letter-spacing:.02em;
+  min-height:58px;cursor:crosshair;position:relative;
+  transition:filter .18s,box-shadow .18s
+}
+.cell.hot{filter:brightness(1.06);box-shadow:inset 0 0 0 2px var(--paper),inset 0 0 0 3px #1B1516;z-index:2}
+.cell .badge{
+  position:absolute;top:4px;left:5px;font:9px var(--mono);
+  color:inherit;opacity:.55;letter-spacing:0
+}
+.avg{
+  display:flex;align-items:center;justify-content:center;position:relative;
+  font:13px/1 var(--mono);color:var(--ink);letter-spacing:.02em;
+  border-bottom:1px solid rgba(107,32,41,.25);transition:background .18s,box-shadow .18s
+}
+.avg::after{content:&quot;&quot;;position:absolute;left:24%;right:24%;bottom:-1px;height:1px;background:var(--paper)}
+.avg.on{background:rgba(107,32,41,.09);box-shadow:0 0 0 1px rgba(107,32,41,.28);font-weight:600}
+.sortnote{height:18px;margin:8px 0 0;text-align:center;font:10px var(--mono);letter-spacing:.08em;color:var(--ink);opacity:0;transition:opacity .18s}
+.sortnote.on{opacity:1}
+
+/* ---------- 浮层 ---------- */
+.tip,.ap{
+  position:fixed;z-index:60;pointer-events:none;opacity:0;transform:translateY(4px);
+  transition:opacity .14s,transform .14s;
+  background:var(--card);border:1px solid #D9CBC6;
+  box-shadow:0 14px 36px rgba(74,20,27,.16),0 2px 6px rgba(74,20,27,.08);
+  color:#4A4040;border-radius:3px
+}
+.tip.show,.ap.show{opacity:1;transform:translateY(0)}
+.tip{width:292px;padding:14px 16px 13px}
+.tip h4{margin:0 0 10px;font-size:12px;font-weight:600;letter-spacing:.08em;color:var(--ink);padding-bottom:8px;border-bottom:1px solid #E7DEDA}
+.tip .line{display:flex;justify-content:space-between;align-items:baseline;font-size:11px;padding:3px 0;color:#7C6E6C}
+.tip .line b{font:500 12px var(--mono);color:#3B3334}
+.tip .line .up{color:#A4343F}.tip .line .down{color:#5B6B6E}
+.tip .read{
+  margin-top:10px;padding:8px 10px;background:rgba(107,32,41,.06);
+  border-left:2px solid var(--ink);font-size:11.5px;letter-spacing:.02em;color:var(--ink-deep)
+}
+.ap{width:352px;padding:14px 16px 13px}
+.ap-head{display:flex;justify-content:space-between;align-items:baseline;font-size:12px;color:var(--ink);padding-bottom:8px;border-bottom:1px solid #E7DEDA}
+.ap-head span{font:11px var(--mono);color:#8A7A77}
+.ap-sub{font:9.5px var(--mono);letter-spacing:.06em;color:#A1918D;margin:8px 0 8px}
+.ap-term{display:grid;grid-template-columns:52px 64px 48px 1fr;gap:4px;font:10.5px var(--mono);padding:3px 0;color:#7C6E6C;border-bottom:1px dotted #E9E1DD}
+.ap-term span:nth-child(4){text-align:right;color:#4A4040}
+.ap-term .nn{color:#A1918D;font-size:9.5px}
+.ap-sum{display:flex;justify-content:space-between;align-items:baseline;margin-top:9px;font:10.5px var(--mono);color:#8A7A77}
+.ap-sum b{font-size:14px;color:var(--ink)}
+
+/* ---------- 页脚 ---------- */
+.notes{margin:48px 0 0;max-width:660px}
+.notes p{font-size:10.5px;line-height:2.1;letter-spacing:.04em;color:#8C7B78;margin:0 0 3px}
+.meta{display:flex;justify-content:space-between;align-items:baseline;margin-top:46px;padding-top:12px;border-top:1px solid var(--line);font:9px/1.9 var(--mono);letter-spacing:.08em;color:#A89894}
+.wm{font-family:var(--serif);font-size:22px;letter-spacing:.08em;color:rgba(107,32,41,.13)}
+
+@media (max-width:640px){
+  body{padding:36px 14px}
+  h1{font-size:32px}
+  .legend{justify-content:flex-start;margin:8px 0 0}
+}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;main class=&quot;sheet&quot;&gt;
+  &lt;div class=&quot;kicker&quot;&gt;DATA / 06 × 05 / SHARE MATRIX&lt;/div&gt;
+  &lt;h1&gt;速度地图&lt;/h1&gt;
+  &lt;h2&gt;六类内容 × 五个档位&lt;/h2&gt;
+  &lt;p class=&quot;lede&quot;&gt;格子的深浅 = 停在这一档的人有多少。越深，人越多。&lt;/p&gt;
+  &lt;div class=&quot;legend&quot;&gt;&lt;span&gt;少&lt;/span&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;span&gt;多&lt;/span&gt;&lt;/div&gt;
+  &lt;div class=&quot;hint&quot;&gt;
+    &lt;span&gt;&lt;b&gt;悬停格子&lt;/b&gt; · 人数 / 占比 / 与整体的差值&lt;/span&gt;
+    &lt;span&gt;&lt;b&gt;悬停行标&lt;/b&gt; · 均速的 n 加权过程&lt;/span&gt;
+    &lt;span&gt;&lt;b&gt;悬停列头&lt;/b&gt; · 这一档谁停得最多&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;rule&quot;&gt;&lt;/div&gt;
+
+  &lt;div class=&quot;scroll&quot;&gt;
+    &lt;div class=&quot;table&quot;&gt;
+      &lt;div class=&quot;thead&quot; id=&quot;thead&quot;&gt;&lt;/div&gt;
+      &lt;div class=&quot;tbody&quot; id=&quot;tbody&quot;&gt;&lt;/div&gt;
+      &lt;div class=&quot;sortnote&quot; id=&quot;sortnote&quot;&gt;&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;div class=&quot;notes&quot;&gt;
+    &lt;p&gt;每行合计 100%，横向读是这一类的速度构成，纵向读是同一档位哪类内容停得最多。&lt;/p&gt;
+    &lt;p&gt;整表最深的两块，都在原速那一列：劝服 34.2%、展演 34.2%。&lt;/p&gt;
+    &lt;p&gt;而知识类最深的一块在 1.50×，不在两头。&lt;/p&gt;
+    &lt;p style=&quot;color:#A89894&quot;&gt;注：人数 n 由各类占比与 N=155 反推，按最大余数法取整；档位差值以原表百分比计算。&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;meta&quot;&gt;&lt;span&gt;N = 155　·　格内为各类内容内部的速度构成（%）　·　均速由 1.00 / 1.25 / 1.50 / 1.75 / 2.00 加权&lt;/span&gt;&lt;span class=&quot;wm&quot;&gt;VISUAL SAMPLE&lt;/span&gt;&lt;/div&gt;
+&lt;/main&gt;
+
+&lt;div class=&quot;tip&quot; id=&quot;tip&quot;&gt;&lt;/div&gt;
+&lt;div class=&quot;ap&quot; id=&quot;ap&quot;&gt;&lt;/div&gt;
+
+&lt;script&gt;
+/* ---------------- 数据 ---------------- */
+const SPEEDS = [1.00, 1.25, 1.50, 1.75, 2.00];
+const LABELS = [&#x27;原速&#x27;, &#x27;1.25×&#x27;, &#x27;1.50×&#x27;, &#x27;1.75×&#x27;, &#x27;2.0×+&#x27;];
+const DATA = [
+  {no:&#x27;01&#x27;, name:&#x27;知识/教化&#x27;, n:41, shares:[17.4,21.9,26.5,9.7,24.5]},
+  {no:&#x27;02&#x27;, name:&#x27;虚构/叙事&#x27;, n:31, shares:[25.2,18.7,26.5,9.7,20.0]},
+  {no:&#x27;03&#x27;, name:&#x27;纪实/资讯&#x27;, n:17, shares:[29.0,18.1,23.2,11.6,18.1]},
+  {no:&#x27;04&#x27;, name:&#x27;劝服/观点&#x27;, n:35, shares:[34.2,14.8,20.0,8.4,22.6]},
+  {no:&#x27;05&#x27;, name:&#x27;杂糅/混合&#x27;, n:16, shares:[32.9,16.8,25.2,6.5,18.7]},
+  {no:&#x27;06&#x27;, name:&#x27;展演/娱乐&#x27;, n:15, shares:[34.2,25.2,20.0,7.7,12.9]}
+];
+const TOTAL_N = 155;
+const STOPS = [&#x27;#F2EAE9&#x27;,&#x27;#CFC8CA&#x27;,&#x27;#A79297&#x27;,&#x27;#8C6168&#x27;,&#x27;#6B2029&#x27;,&#x27;#14100F&#x27;];
+const DARK_TEXT = new Set([0,1,2]);
+
+function hamilton(sh, n){
+  const exact = sh.map(v =&gt; n*v/100);
+  const fl = exact.map(Math.floor);
+  const order = fl.map((v,i)=&gt;({i, f:exact[i]-v})).sort((a,b)=&gt;b.f-a.f);
+  let need = n - fl.reduce((a,b)=&gt;a+b,0);
+  for(let k=0;k&lt;need;k++) fl[order[k % order.length].i]++;
+  return fl;
+}
+const COUNTS = DATA.map(r =&gt; hamilton(r.shares, r.n));
+const COL_N = SPEEDS.map((_,j)=&gt;COUNTS.reduce((s,c)=&gt;s+c[j],0));
+const COL_PCT = COL_N.map(c =&gt; c/TOTAL_N*100);
+const weighted = sh =&gt; sh.reduce((s,v,j)=&gt;s + v/100*SPEEDS[j], 0);
+const colorOf = v =&gt; STOPS[Math.max(0, Math.min(5, Math.floor((v-5)/29*6)))];
+
+/* ---------------- 建表 ---------------- */
+const thead = document.getElementById(&#x27;thead&#x27;);
+const tbody = document.getElementById(&#x27;tbody&#x27;);
+const tip = document.getElementById(&#x27;tip&#x27;);
+const ap = document.getElementById(&#x27;ap&#x27;);
+const sortnote = document.getElementById(&#x27;sortnote&#x27;);
+
+document.querySelectorAll(&#x27;.legend i&#x27;).forEach((el,i)=&gt;el.style.background=STOPS[i]);
+
+thead.innerHTML =
+  &#x27;&lt;div class=&quot;th corner&quot;&gt;类别 / 档位&lt;/div&gt;&#x27; +
+  LABELS.map((l,j)=&gt;`&lt;div class=&quot;th colhead&quot; data-j=&quot;${j}&quot;&gt;${l}&lt;span class=&quot;rank&quot;&gt;↓&lt;/span&gt;&lt;/div&gt;`).join(&#x27;&#x27;) +
+  &#x27;&lt;div class=&quot;th&quot;&gt;均速&lt;/div&gt;&#x27;;
+
+tbody.innerHTML = DATA.map((r,i)=&gt;`
+  &lt;div class=&quot;row&quot; data-i=&quot;${i}&quot;&gt;
+    &lt;div class=&quot;rowlab&quot; data-i=&quot;${i}&quot;&gt;&lt;span class=&quot;no&quot;&gt;${r.no}&lt;/span&gt;&lt;span class=&quot;nm&quot;&gt;${r.name}&lt;/span&gt;&lt;/div&gt;
+    ${r.shares.map((v,j)=&gt;`&lt;div class=&quot;cell&quot; data-i=&quot;${i}&quot; data-j=&quot;${j}&quot;&gt;${v.toFixed(1)}&lt;/div&gt;`).join(&#x27;&#x27;)}
+    &lt;div class=&quot;avg&quot; data-i=&quot;${i}&quot;&gt;${weighted(r.shares).toFixed(2)}×&lt;/div&gt;
+  &lt;/div&gt;`).join(&#x27;&#x27;);
+
+tbody.querySelectorAll(&#x27;.cell&#x27;).forEach(c=&gt;{
+  const k = STOPS.indexOf(colorOf(DATA[+c.dataset.i].shares[+c.dataset.j]));
+  c.style.background = STOPS[k];
+  c.style.color = DARK_TEXT.has(k) ? &#x27;#5A4A4B&#x27; : &#x27;#F9F2F0&#x27;;
+});
+
+/* ---------------- 交互一：格子悬停 ---------------- */
+let activeCell = null;
+function placeTip(x,y){
+  const w = tip.offsetWidth, h = tip.offsetHeight;
+  let left = x + 16, top = y + 16;
+  if(left + w &gt; innerWidth - 10) left = x - w - 16;
+  if(top + h &gt; innerHeight - 10) top = y - h - 16;
+  tip.style.left = Math.max(8,left) + &#x27;px&#x27;;
+  tip.style.top  = Math.max(8,top)  + &#x27;px&#x27;;
+}
+function showCell(i,j,e){
+  const r = DATA[i];
+  const share = r.shares[j], overall = COL_PCT[j];
+  const diff = share - overall;
+  const verdict = Math.abs(diff) &lt; 0.05
+    ? &#x27;与整体基本持平&#x27;
+    : `比整体${diff&gt;0?&#x27;多&#x27;:&#x27;少&#x27;} ${Math.abs(diff).toFixed(1)} 个百分点`;
+  const cls = Math.abs(diff)&lt;0.05 ? &#x27;&#x27; : (diff&gt;0?&#x27;up&#x27;:&#x27;down&#x27;);
+  tip.innerHTML = `
+    &lt;h4&gt;${r.no} ${r.name} · ${LABELS[j]}&lt;/h4&gt;
+    &lt;div class=&quot;line&quot;&gt;&lt;span&gt;人数 n&lt;/span&gt;&lt;b&gt;${COUNTS[i][j]} 人 / 该类 ${r.n} 人&lt;/b&gt;&lt;/div&gt;
+    &lt;div class=&quot;line&quot;&gt;&lt;span&gt;占该类中的比重&lt;/span&gt;&lt;b&gt;${share.toFixed(1)}%&lt;/b&gt;&lt;/div&gt;
+    &lt;div class=&quot;line&quot;&gt;&lt;span&gt;全样本同档位&lt;/span&gt;&lt;b&gt;${overall.toFixed(1)}%　(${COL_N[j]} 人)&lt;/b&gt;&lt;/div&gt;
+    &lt;div class=&quot;line&quot;&gt;&lt;span&gt;与全样本同档位的差值&lt;/span&gt;&lt;b class=&quot;${cls}&quot;&gt;${diff&gt;=0?&#x27;+&#x27;:&#x27;−&#x27;}${Math.abs(diff).toFixed(1)} pp&lt;/b&gt;&lt;/div&gt;
+    &lt;div class=&quot;read&quot;&gt;${verdict}&lt;/div&gt;`;
+  tip.classList.add(&#x27;show&#x27;);
+  placeTip(e.clientX, e.clientY);
+  activeCell = {i,j};
+  tbody.querySelector(`.row[data-i=&quot;${i}&quot;] .rowlab`).classList.add(&#x27;hover&#x27;);
+  thead.querySelector(`.colhead[data-j=&quot;${j}&quot;]`).classList.add(&#x27;on&#x27;);
+  e.currentTarget.classList.add(&#x27;hot&#x27;);
+}
+function hideCell(){
+  tip.classList.remove(&#x27;show&#x27;);
+  if(!activeCell) return;
+  const {i,j} = activeCell;
+  tbody.querySelector(`.row[data-i=&quot;${i}&quot;] .rowlab`)?.classList.remove(&#x27;hover&#x27;);
+  if(!sortActive) thead.querySelector(`.colhead[data-j=&quot;${j}&quot;]`)?.classList.remove(&#x27;on&#x27;);
+  tbody.querySelector(`.cell[data-i=&quot;${i}&quot;][data-j=&quot;${j}&quot;]`)?.classList.remove(&#x27;hot&#x27;);
+  activeCell = null;
+}
+tbody.querySelectorAll(&#x27;.cell&#x27;).forEach(c=&gt;{
+  c.addEventListener(&#x27;mouseenter&#x27;, e=&gt;showCell(+c.dataset.i,+c.dataset.j,e));
+  c.addEventListener(&#x27;mousemove&#x27;, e=&gt;placeTip(e.clientX,e.clientY));
+  c.addEventListener(&#x27;mouseleave&#x27;, hideCell);
+});
+
+/* ---------------- 交互二：行标悬停 → 均速加权过程 ---------------- */
+let activeRow = -1;
+function placeAp(i){
+  const cell = tbody.querySelector(`.row[data-i=&quot;${i}&quot;] .avg`);
+  const r = cell.getBoundingClientRect();
+  const w = ap.offsetWidth, h = ap.offsetHeight;
+  let left = r.right + 14;
+  if(left + w &gt; innerWidth - 10) left = r.left - w - 14;
+  ap.style.left = Math.max(8,left) + &#x27;px&#x27;;
+  ap.style.top  = Math.max(8, Math.min(r.top - 46, innerHeight - h - 10)) + &#x27;px&#x27;;
+}
+function showAvg(i){
+  if(sortActive) return;
+  const r = DATA[i], c = COUNTS[i];
+  const terms = r.shares.map((v,j)=&gt;
+    `&lt;div class=&quot;ap-term&quot;&gt;&lt;span&gt;${LABELS[j]}&lt;/span&gt;&lt;span&gt;${v.toFixed(1)}%&lt;/span&gt;&lt;span class=&quot;nn&quot;&gt;n=${c[j]}&lt;/span&gt;&lt;span&gt;${(SPEEDS[j]*v/100).toFixed(3)}&lt;/span&gt;&lt;/div&gt;`).join(&#x27;&#x27;);
+  ap.innerHTML = `
+    &lt;div class=&quot;ap-head&quot;&gt;&lt;b&gt;${r.no} ${r.name}&lt;/b&gt;&lt;span&gt;n = ${r.n}&lt;/span&gt;&lt;/div&gt;
+    &lt;div class=&quot;ap-sub&quot;&gt;n 加权过程 · 档位 × 该类占比&lt;/div&gt;
+    ${terms}
+    &lt;div class=&quot;ap-sum&quot;&gt;&lt;span&gt;合计 ${weighted(r.shares).toFixed(3)}&lt;/span&gt;&lt;b&gt;${weighted(r.shares).toFixed(2)}×&lt;/b&gt;&lt;/div&gt;`;
+  ap.classList.add(&#x27;show&#x27;);
+  activeRow = i;
+  tbody.querySelector(`.row[data-i=&quot;${i}&quot;]`).classList.add(&#x27;hover&#x27;);
+  tbody.querySelector(`.row[data-i=&quot;${i}&quot;] .avg`).classList.add(&#x27;on&#x27;);
+  placeAp(i);
+}
+function hideAvg(){
+  ap.classList.remove(&#x27;show&#x27;);
+  if(activeRow &lt; 0) return;
+  tbody.querySelector(`.row[data-i=&quot;${activeRow}&quot;]`)?.classList.remove(&#x27;hover&#x27;);
+  tbody.querySelector(`.row[data-i=&quot;${activeRow}&quot;] .avg`)?.classList.remove(&#x27;on&#x27;);
+  activeRow = -1;
+}
+tbody.querySelectorAll(&#x27;.rowlab&#x27;).forEach(el=&gt;{
+  el.addEventListener(&#x27;mouseenter&#x27;, ()=&gt;showAvg(+el.dataset.i));
+  el.addEventListener(&#x27;mouseleave&#x27;, hideAvg);
+});
+
+/* ---------------- 交互三：列头悬停 → 整列按该档降序 ---------------- */
+let sortActive = false, sortedCol = -1;
+function flipRows(order){
+  const rows = [...tbody.querySelectorAll(&#x27;.row&#x27;)];
+  const old = new Map(rows.map(r=&gt;[r, r.getBoundingClientRect().top]));
+  order.forEach(i=&gt;tbody.appendChild(rows[i]));
+  rows.forEach(r=&gt;{
+    const dy = old.get(r) - r.getBoundingClientRect().top;
+    if(Math.abs(dy) &lt; 1) return;
+    r.style.transition = &#x27;none&#x27;;
+    r.style.transform = `translateY(${dy}px)`;
+    requestAnimationFrame(()=&gt;{
+      r.style.transition = &#x27;transform .4s cubic-bezier(.2,.8,.2,1)&#x27;;
+      r.style.transform = &#x27;&#x27;;
+    });
+  });
+}
+function startSort(j){
+  if(sortActive) return;
+  hideCell(); hideAvg();
+  sortActive = true; sortedCol = j;
+  const order = DATA.map((_,i)=&gt;i).sort((a,b)=&gt;DATA[b].shares[j]-DATA[a].shares[j]);
+  flipRows(order);
+  thead.querySelector(`.colhead[data-j=&quot;${j}&quot;]`).classList.add(&#x27;on&#x27;);
+  tbody.querySelectorAll(&#x27;.row&#x27;).forEach((row,rank)=&gt;{
+    const cell = row.querySelector(`.cell[data-j=&quot;${j}&quot;]`);
+    const badge = document.createElement(&#x27;span&#x27;);
+    badge.className = &#x27;badge&#x27;; badge.textContent = String(rank+1).padStart(2,&#x27;0&#x27;);
+    cell.appendChild(badge);
+  });
+  sortnote.textContent = `${LABELS[j]} · 这一档谁停得最多（按占比降序）`;
+  sortnote.classList.add(&#x27;on&#x27;);
+}
+function stopSort(){
+  if(!sortActive) return;
+  flipRows(DATA.map((_,i)=&gt;i));
+  thead.querySelector(`.colhead[data-j=&quot;${sortedCol}&quot;]`)?.classList.remove(&#x27;on&#x27;);
+  tbody.querySelectorAll(&#x27;.badge&#x27;).forEach(b=&gt;b.remove());
+  sortnote.classList.remove(&#x27;on&#x27;);
+  sortActive = false; sortedCol = -1;
+}
+thead.querySelectorAll(&#x27;.colhead&#x27;).forEach(h=&gt;{
+  h.addEventListener(&#x27;mouseenter&#x27;, ()=&gt;startSort(+h.dataset.j));
+  h.addEventListener(&#x27;mouseleave&#x27;, stopSort);
+});
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+" title="六类内容五档位速度地图，悬停看人数与差异" loading="lazy" style="height:860px"></iframe>
+      </div>
+      <p class="embed-src">交互提示：悬停格子看人数、占比与全样本差值；悬停行标看均速加权过程；悬停列头按该档位重排。</p>
+    </div>
+  </article>
+
+  <article class="item" id="s5">
+    <div class="item-row fold" role="button" tabindex="0" aria-expanded="true">
+      <span class="item-no">05</span><span class="item-name">最耐人寻味的矛盾：越省时间，我们反而越「没时间」</span>
+      <span class="leader"></span><span class="price">¥ 0.00</span>
+    </div>
+    <div class="item-body">
+      <p>既然大家调速都这么精打细算，那倍速真的帮我们省下时间了吗？答案可能刚好反过来。</p>
+      <div class="subitem">
+        <div class="item-row fold" role="button" tabindex="0" aria-expanded="true">
+          <span class="item-no">1、</span><span class="item-name">省出来的时间去哪了？58.7% 又流回了线上娱乐</span>
+          <span class="leader"></span><span class="price">¥ 0.70</span>
+        </div>
+        <div class="item-body">
+          <p>调研中我们问了一个问题：「靠倍速省出来的碎片时间，你一般用来做什么？」58.7%（91/155）选择浏览娱乐视频等线上休闲，47.1%（73/155）用于线下放空休息，39.4%（61/155）用于线上社交。八项用途合计 266.5%——同一段时间被分给了好几件事。</p>
+          <p>倍速省出 10 分钟，转头就刷了三条短视频；加速看完一部剧，立刻用省下来的时间点开下一部。我们费尽力气从内容里「挤」出来的时间，转头又填进了更多的内容消费里。</p>
+          <div class="embed">
+            <div class="embed-cap"><span>FIG. 05 / 自己算一遍：填进你每天看视频的分钟数</span><a href="#" class="open-fig" data-fig="fig5">↗ 独立打开</a></div>
+            <iframe id="fig5" srcdoc="&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;zh-CN&quot;&gt;&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;
+&lt;title&gt;时间计数器 · TIME COUNTER｜倍速省下的时间&lt;/title&gt;
+
+&lt;style&gt;
+:root{
+  --page:#F5F3EE;
+  --panel:#6B2029;
+  --panel-d:#48131A;
+  --panel-dd:#3C1016;
+  --cream:#F1E6E1;
+  --hair:rgba(241,230,225,.16);
+  --dot:rgba(241,230,225,.30);
+  --card-t:#ECE8EC;
+  --card-b:#D8D3D9;
+  --num:#1B1A1C;
+  --sans:&quot;Source Han Sans SC&quot;,&quot;Noto Sans SC&quot;,&quot;Noto Sans CJK SC&quot;,&quot;PingFang SC&quot;,&quot;Microsoft YaHei&quot;,sans-serif;
+  --mono:&quot;IBM Plex Mono&quot;,&quot;Courier New&quot;,monospace;
+  --serif:Georgia,&quot;Times New Roman&quot;,serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  min-height:100vh;background:var(--page);color:var(--cream);
+  font-family:var(--sans);-webkit-font-smoothing:antialiased;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:72px 16px 96px;
+}
+
+/* ---------- 页面工具条 ---------- */
+.tools{display:flex;gap:12px;margin-bottom:32px;flex-wrap:wrap;justify-content:center}
+.tools button{
+  font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:#5C4A48;
+  background:#FBFAF6;border:1px solid #D8D2CC;border-radius:3px;
+  padding:11px 18px;cursor:pointer;transition:.18s;
+}
+.tools button:hover{background:#fff;border-color:#6B2029;color:#6B2029}
+.tools button.primary{background:#6B2029;border-color:#6B2029;color:#F1E6E1}
+.tools button.primary:hover{background:#852A35}
+.tip{font-size:12px;line-height:1.85;color:#9A8E8A;letter-spacing:.04em;margin:30px 0 0;text-align:center}
+
+/* ---------- 面板 ---------- */
+.panel{
+  width:100%;max-width:540px;position:relative;
+  background:var(--panel);border-radius:16px;
+  padding:46px 48px 40px;
+  border:1px solid rgba(0,0,0,.34);
+  box-shadow:0 22px 48px rgba(60,20,24,.22),0 3px 8px rgba(60,20,24,.14),
+             inset 0 1px 0 rgba(255,255,255,.09);
+}
+/* 四角铆钉 */
+.rivet{position:absolute;width:11px;height:11px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#9B4249,#3A1015 70%);
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.35),0 1px 1px rgba(255,255,255,.10)}
+.rivet.tl{top:17px;left:17px}.rivet.tr{top:17px;right:17px}
+.rivet.bl{bottom:17px;left:17px}.rivet.br{bottom:17px;right:17px}
+
+.h-title{font-size:23px;font-weight:700;letter-spacing:.06em;margin:0 0 10px}
+.h-sub{font-family:var(--mono);font-size:11px;letter-spacing:.4em;opacity:.52;margin:0}
+.hr{border:0;border-top:1px solid var(--hair);margin:32px 0 34px}
+
+/* ---------- 翻页钟 ---------- */
+/* 尺寸统一由 --k 等比缩放：位数多时自动缩小，4 位保持 k=1 */
+.clock{
+  --bw:82px; --bh:122px; --bf:94px; --bg:13px; --cw:24px; --cg:22px; --ci:8px; --k:1;
+  display:flex;align-items:center;justify-content:center;gap:calc(var(--bg) * var(--k));
+  background:var(--panel-d);border-radius:8px;
+  padding:calc(36px * var(--k)) 28px;margin:0 0 36px;
+  box-shadow:inset 0 4px 14px rgba(0,0,0,.38),inset 0 -1px 0 rgba(255,255,255,.05);
+  border:1px solid rgba(0,0,0,.20);
+}
+.digit{position:relative;width:calc(var(--bw) * var(--k));height:calc(var(--bh) * var(--k));
+  perspective:420px;flex:none;filter:drop-shadow(0 3px 3px rgba(0,0,0,.35))}
+/* 翻页钟中间的水平分割线 */
+.digit::after{content:&quot;&quot;;position:absolute;left:0;right:0;top:50%;height:2px;
+  background:rgba(0,0,0,.22);box-shadow:0 1px 0 rgba(255,255,255,.45);
+  z-index:6;pointer-events:none;transform:translateY(-1px)}
+.half,.flap{position:absolute;left:0;right:0;height:calc(var(--bh) * var(--k) / 2);overflow:hidden}
+.half span,.flap span{
+  position:absolute;left:0;width:100%;
+  height:calc(var(--bh) * var(--k));line-height:calc(var(--bh) * var(--k));
+  text-align:center;font-family:var(--serif);font-weight:400;
+  font-size:calc(var(--bf) * var(--k));color:var(--num);
+}
+.half.top{top:0;border-radius:5px 5px 0 0;background:linear-gradient(#F0ECF0,#E1DCE2)}
+.half.top span{top:0}
+.half.bottom{bottom:0;border-radius:0 0 5px 5px;background:linear-gradient(#D4CFD6,#E8E3E8)}
+.half.bottom span{top:calc(-1 * var(--bh) * var(--k) / 2)}
+.flap{display:none;z-index:4;backface-visibility:hidden}
+.flap.tf{top:0;transform-origin:bottom;border-radius:5px 5px 0 0;
+  background:linear-gradient(#F0ECF0,#E1DCE2)}
+.flap.tf span{top:0}
+.flap.bf{bottom:0;transform-origin:top;transform:rotateX(90deg);border-radius:0 0 5px 5px;
+  background:linear-gradient(#D4CFD6,#E8E3E8)}
+.flap.bf span{top:calc(-1 * var(--bh) * var(--k) / 2)}
+.digit.flipping .flap{display:block}
+.digit.flipping .tf{animation:flipTop .16s ease-in forwards}
+.digit.flipping .bf{animation:flipBottom .16s .16s ease-out forwards}
+@keyframes flipTop{from{transform:rotateX(0)}to{transform:rotateX(-90deg)}}
+@keyframes flipBottom{from{transform:rotateX(90deg)}to{transform:rotateX(0)}}
+.colon{width:calc(var(--cw) * var(--k));display:flex;flex-direction:column;align-items:center;
+  justify-content:center;gap:calc(var(--cg) * var(--k));flex:none}
+.colon i{width:calc(var(--ci) * var(--k));height:calc(var(--ci) * var(--k));
+  border-radius:50%;background:var(--cream);display:block;opacity:.9}
+
+.clock-cap{text-align:center;font-family:var(--mono);font-size:10px;letter-spacing:.32em;
+  opacity:.5;margin:-22px 0 32px}
+
+/* ---------- 明细三行 ---------- */
+.row{display:flex;align-items:center;gap:14px;margin:0 0 24px}
+.row .lab{display:flex;align-items:baseline;gap:12px;white-space:nowrap}
+.row .en{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;opacity:.62;width:64px}
+.row .sep{font-size:12px;opacity:.4}
+.row .cn{font-size:13.5px;letter-spacing:.08em;opacity:.92}
+.row .ld{flex:1 1 auto;border-bottom:1px dotted var(--dot);transform:translateY(-3px);min-width:14px}
+.numbox{
+  position:relative;width:106px;height:40px;flex:none;
+  border:1px solid #B7B2B8;border-radius:2px;
+  background:linear-gradient(#FDFBFC 0%,#EFECEF 16%,#E4E0E5 52%,#F3F0F2 100%);
+  box-shadow:inset 0 1px 0 #fff,inset 0 -1px 0 rgba(0,0,0,.13),0 2px 3px rgba(0,0,0,.30);
+}
+.numbox::before,.numbox::after{content:&quot;&quot;;position:absolute;left:3px;right:3px;height:1px;background:rgba(0,0,0,.13)}
+.numbox::before{top:6px}.numbox::after{bottom:6px}
+.numbox input{
+  position:relative;z-index:2;width:100%;height:100%;
+  border:0;background:transparent;outline:none;text-align:center;
+  font:500 16px var(--mono);color:#222;letter-spacing:.02em;padding:0 6px 0 4px;
+}
+.numbox input:focus{background:rgba(255,255,255,.35);border-radius:2px}
+.numbox.rate input{padding-left:18px}
+.numbox .pref{position:absolute;left:11px;top:50%;transform:translateY(-50%);z-index:3;
+  font:500 14px var(--mono);color:#4A4749;pointer-events:none}
+
+/* ---------- 预设 / 动态解读 ---------- */
+.presets{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:30px 0 18px}
+.presets .pl{font-family:var(--mono);font-size:10px;letter-spacing:.16em;opacity:.5;margin-right:6px}
+.presets button{
+  font:500 10.5px var(--mono);letter-spacing:.03em;color:var(--cream);
+  background:rgba(0,0,0,.16);border:1px solid var(--hair);border-radius:2px;
+  padding:7px 12px;cursor:pointer;transition:.16s;
+}
+.presets button:hover{background:var(--cream);color:var(--panel);border-color:var(--cream)}
+.presets button.on{background:var(--cream);color:var(--panel);border-color:var(--cream)}
+.readout{font-size:13px;line-height:2.05;letter-spacing:.03em;opacity:.9;margin:0;min-height:56px}
+.readout b{font-family:var(--mono);font-weight:500;font-size:14px;color:#FFE9B8}
+.hr.bot{margin:32px 0 22px}
+.foot{display:flex;justify-content:space-between;align-items:baseline;
+  font-size:11px;letter-spacing:.1em;opacity:.55}
+.foot .u{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;opacity:.75}
+
+@media (max-width:560px){
+  body{padding:40px 12px 60px}
+  .panel{padding:32px 22px 28px}
+  .clock{--bw:60px;--bh:92px;--bf:70px;--bg:8px;--cw:16px;--cg:14px;--ci:7px;
+    gap:calc(var(--bg) * var(--k));padding:calc(24px * var(--k)) 10px;margin-bottom:30px}
+  .clock-cap{margin:-18px 0 26px}
+  .hr{margin:24px 0 26px}
+  .row{gap:9px;margin:0 0 18px}
+  .row .en{width:48px;font-size:9px}
+  .row .cn{font-size:12px}
+  .numbox{width:90px;height:36px}
+  .presets{margin:22px 0 12px}
+  .hr.bot{margin:24px 0 16px}
+}
+/* ---------- 保存兜底面板（预览窗口常拦截下载） ---------- */
+.save-mask{position:fixed;inset:0;background:rgba(30,12,15,.72);z-index:50;
+  display:flex;align-items:center;justify-content:center;padding:20px}
+.save-mask[hidden]{display:none}
+.save-box{width:100%;max-width:560px;background:#FBFAF6;border-radius:10px;
+  padding:22px 24px 20px;color:#383536;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.save-t{font-size:16px;font-weight:700;margin:0 0 8px}
+.save-p{font-size:12.5px;line-height:1.8;color:#6B6060;margin:0 0 14px}
+.save-btns{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+.save-btns button,.save-close{font-family:var(--mono);font-size:11px;letter-spacing:.05em;
+  padding:9px 13px;cursor:pointer;border:1px solid #CFC7C2;border-radius:3px;background:#fff;color:#383536}
+.save-btns button:hover,.save-close:hover{border-color:#6B2029;color:#6B2029}
+.save-btns button.main{background:#6B2029;border-color:#6B2029;color:#F1E6E1}
+.save-hint{font-size:11.5px;line-height:1.75;color:#8A7E7A;margin:0 0 8px}
+#svCode{width:100%;height:150px;font:11px/1.6 var(--mono);border:1px solid #D8D2CC;
+  border-radius:3px;padding:8px;resize:vertical;background:#fff;color:#383536}
+.save-close{display:block;margin:12px 0 0 auto}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);z-index:60;
+  background:#383536;color:#fff;font-size:12px;padding:10px 18px;border-radius:4px;opacity:0;
+  transition:opacity .25s;pointer-events:none}
+.toast.on{opacity:1}
+
+/* 悬浮保存入口：预览窗口里也能一眼看到，不依赖界面上的下载按钮 */
+.fab{position:fixed;right:20px;bottom:20px;z-index:40;
+  background:#6B2029;color:#F1E6E1;border:1px solid rgba(255,255,255,.18);border-radius:26px;
+  padding:13px 21px;font-family:var(--sans);font-size:13.5px;font-weight:700;letter-spacing:.04em;
+  cursor:pointer;box-shadow:0 8px 24px rgba(60,20,24,.42)}
+.fab:hover{background:#852A35}
+@media (max-width:560px){.fab{right:12px;bottom:12px;padding:11px 16px;font-size:12px}}
+
+@media print{
+  body{background:#fff;padding:0}
+  .tools,.tip,.save-mask,.toast,.fab{display:none}
+  .panel{box-shadow:none}
+}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+&lt;div class=&quot;tools&quot;&gt;
+  &lt;button id=&quot;resetBtn&quot;&gt;↺ 重置&lt;/button&gt;
+  &lt;button id=&quot;printBtn&quot;&gt;⎙ 打印&lt;/button&gt;
+  &lt;button id=&quot;exportBtn&quot; class=&quot;primary&quot;&gt;⤓ 下载 / 保存本页&lt;/button&gt;
+&lt;/div&gt;
+&lt;button id=&quot;fabSave&quot; class=&quot;fab&quot;&gt;⤓ 下载 / 保存本页&lt;/button&gt;
+
+&lt;div class=&quot;panel&quot;&gt;
+  &lt;span class=&quot;rivet tl&quot;&gt;&lt;/span&gt;&lt;span class=&quot;rivet tr&quot;&gt;&lt;/span&gt;
+  &lt;span class=&quot;rivet bl&quot;&gt;&lt;/span&gt;&lt;span class=&quot;rivet br&quot;&gt;&lt;/span&gt;
+
+  &lt;h1 class=&quot;h-title&quot;&gt;时间计数器&lt;/h1&gt;
+  &lt;p class=&quot;h-sub&quot;&gt;TIME COUNTER&lt;/p&gt;
+  &lt;hr class=&quot;hr&quot;&gt;
+
+  &lt;!-- 翻页钟：显示「省下的时间」= 内容时长 − 实际播放 --&gt;
+  &lt;div class=&quot;clock&quot; id=&quot;clock&quot; style=&quot;--k: 1;&quot;&gt;&lt;div class=&quot;digit&quot; data-v=&quot;1&quot;&gt;
+    &lt;div class=&quot;half top&quot;&gt;&lt;span&gt;1&lt;/span&gt;&lt;/div&gt;
+    &lt;div class=&quot;half bottom&quot;&gt;&lt;span&gt;1&lt;/span&gt;&lt;/div&gt;
+    &lt;div class=&quot;flap tf&quot;&gt;&lt;span&gt;1&lt;/span&gt;&lt;/div&gt;
+    &lt;div class=&quot;flap bf&quot;&gt;&lt;span&gt;1&lt;/span&gt;&lt;/div&gt;
+  &lt;/div&gt;&lt;div class=&quot;digit&quot; data-v=&quot;8&quot;&gt;
+    &lt;div class=&quot;half top&quot;&gt;&lt;span&gt;8&lt;/span&gt;&lt;/div&gt;
+    &lt;div class=&quot;half bottom&quot;&gt;&lt;span&gt;8&lt;/span&gt;&lt;/div&gt;
+    &lt;div class=&quot;flap tf&quot;&gt;&lt;span&gt;8&lt;/span&gt;&lt;/div&gt;
+    &lt;div class=&quot;flap bf&quot;&gt;&lt;span&gt;8&lt;/span&gt;&lt;/div&gt;
+  &lt;/div&gt;&lt;div class=&quot;colon&quot;&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;/div&gt;&lt;div class=&quot;digit&quot; data-v=&quot;0&quot;&gt;
+    &lt;div class=&quot;half top&quot;&gt;&lt;span&gt;0&lt;/span&gt;&lt;/div&gt;
+    &lt;div class=&quot;half bottom&quot;&gt;&lt;span&gt;0&lt;/span&gt;&lt;/div&gt;
+    &lt;div class=&quot;flap tf&quot;&gt;&lt;span&gt;0&lt;/span&gt;&lt;/div&gt;
+    &lt;div class=&quot;flap bf&quot;&gt;&lt;span&gt;0&lt;/span&gt;&lt;/div&gt;
+  &lt;/div&gt;&lt;div class=&quot;digit&quot; data-v=&quot;3&quot;&gt;
+    &lt;div class=&quot;half top&quot;&gt;&lt;span&gt;3&lt;/span&gt;&lt;/div&gt;
+    &lt;div class=&quot;half bottom&quot;&gt;&lt;span&gt;3&lt;/span&gt;&lt;/div&gt;
+    &lt;div class=&quot;flap tf&quot;&gt;&lt;span&gt;3&lt;/span&gt;&lt;/div&gt;
+    &lt;div class=&quot;flap bf&quot;&gt;&lt;span&gt;3&lt;/span&gt;&lt;/div&gt;
+  &lt;/div&gt;&lt;/div&gt;
+  &lt;div class=&quot;clock-cap&quot;&gt;SAVED TIME · 省下的时间&lt;/div&gt;
+
+  &lt;!-- 三处可填数字 --&gt;
+  &lt;div class=&quot;row&quot;&gt;
+    &lt;div class=&quot;lab&quot;&gt;&lt;span class=&quot;en&quot;&gt;CONTENT&lt;/span&gt;&lt;span class=&quot;sep&quot;&gt;·&lt;/span&gt;&lt;span class=&quot;cn&quot;&gt;内容时长&lt;/span&gt;&lt;/div&gt;
+    &lt;span class=&quot;ld&quot;&gt;&lt;/span&gt;
+    &lt;div class=&quot;numbox&quot;&gt;&lt;input id=&quot;content&quot; value=&quot;60:00&quot; inputmode=&quot;text&quot; aria-label=&quot;内容时长&quot;&gt;&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;row&quot;&gt;
+    &lt;div class=&quot;lab&quot;&gt;&lt;span class=&quot;en&quot;&gt;RATE&lt;/span&gt;&lt;span class=&quot;sep&quot;&gt;·&lt;/span&gt;&lt;span class=&quot;cn&quot;&gt;播放速度&lt;/span&gt;&lt;/div&gt;
+    &lt;span class=&quot;ld&quot;&gt;&lt;/span&gt;
+    &lt;div class=&quot;numbox rate&quot;&gt;&lt;span class=&quot;pref&quot;&gt;×&lt;/span&gt;&lt;input id=&quot;rate&quot; value=&quot;1.43&quot; inputmode=&quot;decimal&quot; aria-label=&quot;播放速度&quot;&gt;&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;row&quot;&gt;
+    &lt;div class=&quot;lab&quot;&gt;&lt;span class=&quot;en&quot;&gt;PLAYED&lt;/span&gt;&lt;span class=&quot;sep&quot;&gt;·&lt;/span&gt;&lt;span class=&quot;cn&quot;&gt;实际播放&lt;/span&gt;&lt;/div&gt;
+    &lt;span class=&quot;ld&quot;&gt;&lt;/span&gt;
+    &lt;div class=&quot;numbox&quot;&gt;&lt;input id=&quot;played&quot; value=&quot;41:57&quot; inputmode=&quot;text&quot; aria-label=&quot;实际播放&quot;&gt;&lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;div class=&quot;presets&quot; id=&quot;presets&quot;&gt;
+    &lt;span class=&quot;pl&quot;&gt;QUICK RATE&lt;/span&gt;
+    &lt;button data-r=&quot;1&quot;&gt;×1.00&lt;/button&gt;
+    &lt;button data-r=&quot;1.25&quot;&gt;×1.25&lt;/button&gt;
+    &lt;button data-r=&quot;1.5&quot;&gt;×1.50&lt;/button&gt;
+    &lt;button data-r=&quot;2&quot;&gt;×2.00&lt;/button&gt;
+    &lt;button data-r=&quot;3&quot;&gt;×3.00&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;p class=&quot;readout&quot; id=&quot;readout&quot;&gt;按 &lt;b&gt;×1.43&lt;/b&gt; 倍速看完 &lt;b&gt;60:00&lt;/b&gt;，实际只花 &lt;b&gt;41:57&lt;/b&gt;；省下 &lt;b&gt;18:03&lt;/b&gt;，约占内容时长的 &lt;b&gt;30.1%&lt;/b&gt;。 这笔省下的时间，多数人又填进了下一条视频里。&lt;/p&gt;
+
+  &lt;hr class=&quot;hr bot&quot;&gt;
+  &lt;div class=&quot;foot&quot;&gt;&lt;span&gt;计量单位：一次观看&lt;/span&gt;&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;p class=&quot;tip&quot;&gt;三个数字框均可直接填写并回车：改「内容时长」或「播放速度」会自动算出实际播放；改「实际播放」会反推倍率。时长支持 &lt;b&gt;60:00&lt;/b&gt; / &lt;b&gt;1:00:00&lt;/b&gt; / &lt;b&gt;60&lt;/b&gt;（分钟）格式。&lt;/p&gt;
+
+&lt;!-- 保存兜底：预览窗口没有下载按钮、且会拦截网页下载请求 --&gt;
+&lt;div class=&quot;save-mask&quot; id=&quot;saveMask&quot; hidden=&quot;&quot;&gt;
+  &lt;div class=&quot;save-box&quot;&gt;
+    &lt;div class=&quot;save-t&quot;&gt;⤓ 保存这个页面&lt;/div&gt;
+    &lt;p class=&quot;save-p&quot;&gt;预览窗口不提供下载入口，也常会拦截网页里的下载请求。&lt;b&gt;最稳的做法：下方代码已自动全选，直接按 Ctrl+C（Mac 为 ⌘+C）复制&lt;/b&gt;，粘贴到记事本，另存为 &lt;b&gt;时间计数器.html&lt;/b&gt; 即可。&lt;/p&gt;
+    &lt;div class=&quot;save-btns&quot;&gt;
+      &lt;button id=&quot;svCopy&quot; class=&quot;main&quot;&gt;⧉ 一键复制代码&lt;/button&gt;
+      &lt;button id=&quot;svDl&quot;&gt;⇩ 直接下载&lt;/button&gt;
+      &lt;button id=&quot;svDl2&quot;&gt;⇩ 备用下载&lt;/button&gt;
+      &lt;button id=&quot;svOpen&quot;&gt;↗ 新窗口打开&lt;/button&gt;
+    &lt;/div&gt;
+    &lt;p class=&quot;save-hint&quot;&gt;「新窗口打开」后按 Ctrl+S 另存为网页。若两个下载按钮都没反应，直接用复制即可，效果完全一样；也可以手动全选下方文本框。&lt;/p&gt;
+    &lt;textarea id=&quot;svCode&quot; readonly=&quot;&quot; spellcheck=&quot;false&quot;&gt;&lt;/textarea&gt;
+    &lt;button class=&quot;save-close&quot; id=&quot;svClose&quot;&gt;关闭&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;toast&quot; id=&quot;toast&quot;&gt;&lt;/div&gt;
+
+&lt;script&gt;
+/* ==========================================================
+   计算逻辑（与参考图一致）
+   内容时长 60:00 ÷ 1.43 = 实际播放 41:57
+   省下时间 60:00 − 41:57 = 18:03  ← 翻页钟显示
+   ========================================================== */
+const $ = id =&gt; document.getElementById(id);
+const clockEl = $(&#x27;clock&#x27;);
+
+/* 时长解析：mm:ss / hh:mm:ss / 纯数字（按分钟） */
+function parseTime(s){
+  s = String(s).trim().replace(/[×x]/g,&#x27;&#x27;);
+  if(!s) return NaN;
+  if(s.indexOf(&#x27;:&#x27;) &gt; -1){
+    const p = s.split(&#x27;:&#x27;).map(v=&gt;parseFloat(v.trim()));
+    if(p.some(v=&gt;!isFinite(v)||v&lt;0)) return NaN;
+    if(p.length===2) return Math.round(p[0]*60 + p[1]);
+    if(p.length===3) return Math.round(p[0]*3600 + p[1]*60 + p[2]);
+    return NaN;
+  }
+  const n = parseFloat(s);
+  return isFinite(n) &amp;&amp; n&gt;=0 ? Math.round(n*60) : NaN;   // 纯数字 = 分钟
+}
+/* 秒 → mm:ss（分钟可 &gt; 59，与参考图 60:00 一致） */
+function fmt(sec){
+  sec = Math.max(0, Math.round(sec));
+  const m = Math.floor(sec/60), s = sec%60;
+  return String(m).padStart(2,&#x27;0&#x27;) + &#x27;:&#x27; + String(s).padStart(2,&#x27;0&#x27;);
+}
+
+/* ---------- 状态（初始值从输入框读取，便于导出快照后还原） ---------- */
+const S = {
+  content: parseTime($(&#x27;content&#x27;).value),
+  rate:    parseFloat($(&#x27;rate&#x27;).value) || 1.43,
+  played:  parseTime($(&#x27;played&#x27;).value)
+};
+if(!isFinite(S.content) || S.content&lt;=0) S.content = 3600;
+if(!isFinite(S.played)  || S.played&lt;=0)  S.played  = Math.round(S.content/S.rate);
+S.saved = Math.max(0, S.content - S.played);
+
+/* ---------- 翻页钟 ---------- */
+function digitHTML(v){
+  return `&lt;div class=&quot;digit&quot; data-v=&quot;${v}&quot;&gt;
+    &lt;div class=&quot;half top&quot;&gt;&lt;span&gt;${v}&lt;/span&gt;&lt;/div&gt;
+    &lt;div class=&quot;half bottom&quot;&gt;&lt;span&gt;${v}&lt;/span&gt;&lt;/div&gt;
+    &lt;div class=&quot;flap tf&quot;&gt;&lt;span&gt;${v}&lt;/span&gt;&lt;/div&gt;
+    &lt;div class=&quot;flap bf&quot;&gt;&lt;span&gt;${v}&lt;/span&gt;&lt;/div&gt;
+  &lt;/div&gt;`;
+}
+const colonHTML = () =&gt; &#x27;&lt;div class=&quot;colon&quot;&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;/div&gt;&#x27;;
+
+function setDigit(d, v){
+  d.dataset.v = v;
+  d.querySelectorAll(&#x27;.half span,.flap span&#x27;).forEach(s=&gt;s.textContent=v);
+}
+function flipDigit(d, v){
+  const old = d.dataset.v;
+  if(old === v) return;
+  const tk = String(Date.now()) + Math.random();
+  d.dataset.tk = tk;        // 让上一次动画的过期回调失效
+  d.dataset.v  = v;          // 逻辑状态立即落位（视觉由翻页动画呈现）
+  if(d.classList.contains(&#x27;flipping&#x27;)){                  // 上一次未翻完：直接落到新目标
+    d.classList.remove(&#x27;flipping&#x27;);
+    setDigit(d, v);
+    return;
+  }
+  d.querySelector(&#x27;.tf span&#x27;).textContent = old;          // 翻下去的旧数字
+  d.querySelector(&#x27;.bf span&#x27;).textContent = v;              // 翻上来的新数字
+  d.querySelector(&#x27;.half.top span&#x27;).textContent = v;        // 静态上半提前更新，翻片落下即露出新值
+  d.querySelector(&#x27;.half.bottom span&#x27;).textContent = v;     // 静态下半提前更新
+  d.classList.add(&#x27;flipping&#x27;);
+  setTimeout(()=&gt;{
+    if(d.dataset.tk !== tk) return;                        // 已被后续翻页接管，丢弃过期回调
+    setDigit(d, v);
+    d.classList.remove(&#x27;flipping&#x27;);
+  }, 340);
+}
+/* 位数较多时按比例缩小翻页钟，避免溢出；4 位及以内保持原尺寸 */
+function fitClock(n){
+  if(n &lt;= 4){ clockEl.style.setProperty(&#x27;--k&#x27;,&#x27;1&#x27;); return; }
+  const cs = getComputedStyle(clockEl);
+  const v = name =&gt; parseFloat(cs.getPropertyValue(name));
+  const need  = n*v(&#x27;--bw&#x27;) + v(&#x27;--cw&#x27;) + n*v(&#x27;--bg&#x27;);   // n 位数字 + 冒号 + n 个间隙
+  const avail = clockEl.clientWidth - parseFloat(cs.paddingLeft)*2;
+  const k = Math.max(0.42, Math.min(1, (avail - 6)/need));
+  clockEl.style.setProperty(&#x27;--k&#x27;, k.toFixed(3));
+}
+window.addEventListener(&#x27;resize&#x27;, ()=&gt;
+  fitClock([...clockEl.children].filter(el=&gt;el.classList.contains(&#x27;digit&#x27;)).length));
+
+/* 位数变化就重建，位数不变则逐位翻页 */
+function renderClock(str, animate){
+  const parts = str.split(&#x27;:&#x27;);
+  const chars = [...parts[0]].map(v=&gt;({t:&#x27;d&#x27;,v}));
+  chars.push({t:&#x27;c&#x27;});
+  [...parts[1]].forEach(v=&gt;chars.push({t:&#x27;d&#x27;,v}));
+  fitClock(chars.filter(c=&gt;c.t===&#x27;d&#x27;).length);
+  const nodes = [...clockEl.children];
+  if(nodes.length !== chars.length){
+    clockEl.innerHTML = chars.map(c=&gt; c.t===&#x27;c&#x27; ? colonHTML() : digitHTML(c.v)).join(&#x27;&#x27;);
+    return;
+  }
+  chars.forEach((c,i)=&gt;{
+    if(c.t===&#x27;c&#x27;) return;
+    animate ? flipDigit(nodes[i], c.v) : setDigit(nodes[i], c.v);
+  });
+}
+
+/* ---------- 联动计算 ---------- */
+function sync(except){
+  if(except!==&#x27;content&#x27;) $(&#x27;content&#x27;).value = fmt(S.content);
+  if(except!==&#x27;rate&#x27;)    $(&#x27;rate&#x27;).value    = S.rate.toFixed(2);
+  if(except!==&#x27;played&#x27;)  $(&#x27;played&#x27;).value  = fmt(S.played);
+  renderClock(fmt(S.saved), true);
+  updateReadout();
+  highlightPreset();
+}
+function recalc(changed, raw){
+  if(changed===&#x27;content&#x27;){
+    const v = parseTime(raw);
+    if(!isFinite(v) || v&lt;=0) return false;
+    S.content = v;
+    S.played  = Math.round(S.content / S.rate);
+  } else if(changed===&#x27;rate&#x27;){
+    const v = parseFloat(String(raw).replace(/[×x\s]/g,&#x27;&#x27;));
+    if(!isFinite(v) || v&lt;=0) return false;
+    S.rate   = v;
+    S.played = Math.round(S.content / S.rate);
+  } else if(changed===&#x27;played&#x27;){
+    const v = parseTime(raw);
+    if(!isFinite(v) || v&lt;=0) return false;
+    S.played = Math.min(v, S.content);
+    S.rate   = S.content / S.played;        // 反推等效倍率
+  }
+  S.saved = Math.max(0, S.content - S.played);
+  sync(changed);
+  return true;
+}
+function updateReadout(){
+  const pct = S.content&gt;0 ? (S.saved/S.content*100) : 0;
+  const faster = S.rate.toFixed(2);
+  $(&#x27;readout&#x27;).innerHTML =
+    `按 &lt;b&gt;×${faster}&lt;/b&gt; 倍速看完 &lt;b&gt;${fmt(S.content)}&lt;/b&gt;，实际只花 &lt;b&gt;${fmt(S.played)}&lt;/b&gt;；` +
+    `省下 &lt;b&gt;${fmt(S.saved)}&lt;/b&gt;，约占内容时长的 &lt;b&gt;${pct.toFixed(1)}%&lt;/b&gt;。` +
+    (S.rate&lt;=1 ? &#x27; 原速观看，没有产生时间结余。&#x27; :
+      S.rate&gt;=2 ? &#x27; 速度越快，省下的时长越多，但认知与情感体验也在同步打折。&#x27; :
+                  &#x27; 这笔省下的时间，多数人又填进了下一条视频里。&#x27;);
+}
+function highlightPreset(){
+  document.querySelectorAll(&#x27;#presets button&#x27;).forEach(b=&gt;{
+    b.classList.toggle(&#x27;on&#x27;, Math.abs(parseFloat(b.dataset.r)-S.rate) &lt; 0.005);
+  });
+}
+
+/* ---------- 事件 ---------- */
+[&#x27;content&#x27;,&#x27;rate&#x27;,&#x27;played&#x27;].forEach(k=&gt;{
+  const el = $(k);
+  el.addEventListener(&#x27;input&#x27;, ()=&gt;recalc(k, el.value));
+  el.addEventListener(&#x27;blur&#x27;, ()=&gt;{ recalc(k, el.value); sync(null); });
+  el.addEventListener(&#x27;keydown&#x27;, e=&gt;{ if(e.key===&#x27;Enter&#x27;){ el.blur(); } });
+});
+$(&#x27;presets&#x27;).addEventListener(&#x27;click&#x27;, e=&gt;{
+  const b = e.target.closest(&#x27;button[data-r]&#x27;);
+  if(!b) return;
+  recalc(&#x27;rate&#x27;, b.dataset.r);
+  sync(null);
+});
+$(&#x27;resetBtn&#x27;).onclick = ()=&gt;{
+  $(&#x27;content&#x27;).value=&#x27;60:00&#x27;; $(&#x27;rate&#x27;).value=&#x27;1.43&#x27;; $(&#x27;played&#x27;).value=&#x27;41:57&#x27;;
+  S.content=3600; S.rate=1.43; S.played=2517; S.saved=1083;
+  sync(null);
+};
+$(&#x27;printBtn&#x27;).onclick = ()=&gt;window.print();
+
+/* ---------- 导出：把当前数值固化进一份自包含 HTML ---------- */
+function buildHTML(){
+  [&#x27;content&#x27;,&#x27;rate&#x27;,&#x27;played&#x27;].forEach(k=&gt;$(k).setAttribute(&#x27;value&#x27;, $(k).value));
+  const clone = document.documentElement.cloneNode(true);
+  // 移除外部字体依赖，保证导出文件离线可用（自动回退系统字体）
+  clone.querySelectorAll(&#x27;link[href*=&quot;fonts.googleapis&quot;],link[href*=&quot;fonts.gstatic&quot;]&#x27;).forEach(l=&gt;l.remove());
+  // 导出文件里不该带着「保存面板」弹窗与临时状态
+  const mask = clone.querySelector(&#x27;#saveMask&#x27;); if(mask) mask.setAttribute(&#x27;hidden&#x27;,&#x27;&#x27;);
+  const code = clone.querySelector(&#x27;#svCode&#x27;);  if(code)  code.textContent = &#x27;&#x27;;
+  const t    = clone.querySelector(&#x27;#toast&#x27;);    if(t)     t.className = &#x27;toast&#x27;;
+  return &#x27;&lt;!DOCTYPE html&gt;\n&#x27; + clone.outerHTML;
+}
+function exportName(){
+  return `时间计数器_${fmt(S.content).replace(&#x27;:&#x27;,&#x27;&#x27;)}_x${S.rate.toFixed(2)}.html`;
+}
+function downloadHTML(){
+  try{
+    const blob = new Blob([buildHTML()], {type:&#x27;text/html;charset=utf-8&#x27;});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement(&#x27;a&#x27;);
+    a.href = url; a.download = exportName();
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(()=&gt;URL.revokeObjectURL(url), 3000);
+    return true;
+  }catch(e){ return false; }
+}
+/* 备用下载：data URI 不依赖 createObjectURL，部分预览窗口更宽松 */
+function downloadViaDataURI(){
+  const a = document.createElement(&#x27;a&#x27;);
+  a.href = &#x27;data:text/html;charset=utf-8,&#x27; + encodeURIComponent(buildHTML());
+  a.download = exportName();
+  document.body.appendChild(a); a.click(); a.remove();
+}
+let toastTimer;
+function toast(msg){
+  const t = $(&#x27;toast&#x27;); t.textContent = msg; t.classList.add(&#x27;on&#x27;);
+  clearTimeout(toastTimer); toastTimer = setTimeout(()=&gt;t.classList.remove(&#x27;on&#x27;), 2400);
+}
+
+/* 保存入口：打开面板、自动全选源码，同时尝试一次直接下载 */
+function openSave(){
+  $(&#x27;svCode&#x27;).value = buildHTML();
+  $(&#x27;saveMask&#x27;).hidden = false;
+  try{ const ta=$(&#x27;svCode&#x27;); ta.focus(); ta.select(); ta.scrollTop = 0; }catch(e){}
+  downloadHTML();
+}
+$(&#x27;exportBtn&#x27;).onclick = openSave;
+$(&#x27;fabSave&#x27;).onclick   = openSave;
+$(&#x27;svDl&#x27;).onclick = ()=&gt; toast(
+  downloadHTML() ? &#x27;已触发下载，请查看浏览器下载栏&#x27; : &#x27;浏览器拦截了下载，请直接复制代码&#x27;);
+$(&#x27;svDl2&#x27;).onclick = ()=&gt;{
+  try{ downloadViaDataURI(); toast(&#x27;已触发备用下载，请查看下载栏&#x27;); }
+  catch(e){ toast(&#x27;备用下载也被拦截，请直接复制代码&#x27;); }
+};
+$(&#x27;svCopy&#x27;).onclick = async ()=&gt;{
+  const ta = $(&#x27;svCode&#x27;);
+  try{
+    await navigator.clipboard.writeText(ta.value);
+    toast(&#x27;已复制完整代码，粘贴到记事本另存为 .html 即可&#x27;);
+  }catch(e){
+    ta.focus(); ta.select();
+    toast(document.execCommand(&#x27;copy&#x27;) ? &#x27;已复制完整代码，粘贴保存为 .html 即可&#x27; : &#x27;请手动全选下方代码并按 Ctrl+C&#x27;);
+  }
+};
+$(&#x27;svOpen&#x27;).onclick = ()=&gt;{
+  const w = window.open(&#x27;&#x27;,&#x27;_blank&#x27;);
+  if(!w){ toast(&#x27;新窗口被拦截，请直接复制代码&#x27;); return; }
+  w.document.open(); w.document.write($(&#x27;svCode&#x27;).value); w.document.close();
+  toast(&#x27;已在新窗口打开，按 Ctrl+S（Mac ⌘+S）另存为 .html&#x27;);
+};
+$(&#x27;svClose&#x27;).onclick = ()=&gt;{ $(&#x27;saveMask&#x27;).hidden = true; };
+$(&#x27;saveMask&#x27;).addEventListener(&#x27;click&#x27;, e=&gt;{ if(e.target === $(&#x27;saveMask&#x27;)) $(&#x27;saveMask&#x27;).hidden = true; });
+
+/* ---------- 初始渲染 ---------- */
+renderClock(fmt(S.saved), false);
+updateReadout();
+highlightPreset();
+&lt;/script&gt;
+
+&lt;/body&gt;&lt;/html&gt;
+" title="时间计数器：按倍速折算省下的时间" loading="lazy" style="height:700px"></iframe>
+          </div>
+        </div>
+      </div>
+      <div class="subitem">
+        <div class="item-row fold" role="button" tabindex="0" aria-expanded="true">
+          <span class="item-no">2、</span><span class="item-name">越加速越焦虑，我们掉进了倍速的怪圈</span>
+          <span class="leader"></span><span class="price">¥ 0.30</span>
+        </div>
+        <div class="item-body">
+          <p>倍速本来的设计初衷，是提升效率、缓解信息过载。但现实里，它反而变成了「扩容工具」：因为能看得更快，我们就往日程里塞更多内容；内容越堆越多，又不得不把倍速开得更快。</p>
+          <p>一来二去就形成了一个越转越快的怪圈。</p>
+          <p>这就是所谓的「倍速悖论」：越靠倍速省时间，我们反而越觉得时间不够用；越觉得时间不够，就越依赖倍速。我们花了好多心思纠结该开 1.25 倍还是 1.5 倍，努力把每一分钟都「用满」，却很少停下来想：拼命省下来的这些时间，到底要用来过怎样的生活？</p>
+          <div class="embed">
+            <div class="embed-cap"><span>FIG. 06 / 四步闭环：内容太多 → 开倍速 → 省出空闲 → 再塞回去</span><a href="#" class="open-fig" data-fig="fig6">↗ 独立打开</a></div>
+            <iframe id="fig6" srcdoc="&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;zh-CN&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;
+&lt;title&gt;越省，越不够 · 四步闭环&lt;/title&gt;
+&lt;style&gt;
+:root{
+  --paper:#FBF7F2; --ink:#6B2029; --ink-soft:#95525A; --line:#DED4CE;
+  --muted:#9B8A86; --card:#FFFDF9; --faint:#B9AAA5;
+  --serif:&quot;Songti SC&quot;,&quot;Noto Serif CJK SC&quot;,&quot;Source Han Serif SC&quot;,Georgia,serif;
+  --mono:&quot;IBM Plex Mono&quot;,&quot;SFMono-Regular&quot;,Consolas,&quot;Courier New&quot;,monospace;
+  --sans:&quot;PingFang SC&quot;,&quot;Microsoft YaHei&quot;,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;padding:54px 32px 40px;background:var(--paper);color:var(--ink);
+  font-family:var(--sans);-webkit-font-smoothing:antialiased}
+.sheet{max-width:1180px;margin:0 auto}
+.kicker{font:500 9px/1.4 var(--mono);letter-spacing:.24em;color:var(--muted)}
+h1{font-family:var(--serif);font-size:42px;font-weight:600;letter-spacing:.09em;margin:13px 0 10px}
+.sub{font-size:12px;line-height:1.8;letter-spacing:.06em;color:#8A7875;margin:0}
+.rule{height:1px;background:var(--line);margin:24px 0 26px}
+.hint{font:10px/1.7 var(--mono);letter-spacing:.06em;color:#A79792;margin:0 0 4px}
+
+.body-grid{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:34px;align-items:start}
+
+/* ---------- 滚动舞台 ---------- */
+.scrolly{height:180vh;position:relative}
+.sticky{position:sticky;top:8vh}
+.stage{position:relative;height:590px;max-width:860px;margin:0 auto}
+
+.node{position:absolute;width:32%;height:112px;border:1px solid #A85B63;border-radius:9px;
+  display:flex;align-items:center;justify-content:center;cursor:pointer;
+  background:rgba(255,253,249,.38);transition:border-color .2s,background .2s,box-shadow .2s}
+.node:hover,.node.open{border-color:var(--ink);background:#FFFDF9;box-shadow:0 5px 16px rgba(107,32,41,.09)}
+.node .num{position:absolute;top:9px;left:11px;font:9px var(--mono);letter-spacing:.12em;color:#B58A8D}
+.node .txt{font-family:var(--serif);font-size:11px;letter-spacing:.1em;color:var(--ink)}
+.node .dot{position:absolute;right:11px;top:10px;width:4px;height:4px;border-radius:50%;
+  background:#C9A7AB;transition:.2s}
+.node.open .dot,.node.reached .dot{background:var(--ink)}
+.n1{left:5%;top:16px}.n2{right:5%;top:16px}
+.n3{right:5%;top:360px}.n4{left:5%;top:360px}
+
+.ev{display:none;position:absolute;width:32%;min-height:104px;background:var(--card);
+  border:1px solid var(--line);border-top:2px solid var(--ink);border-radius:3px;
+  padding:9px 11px;font-size:9px;line-height:1.78;color:#6B5E5C;z-index:9;
+  box-shadow:0 9px 22px rgba(74,20,27,.10)}
+.ev.show{display:block}
+.ev .tag{display:block;font:8px var(--mono);letter-spacing:.14em;color:#B08A8D;margin-bottom:5px}
+.ev p{margin:0 0 5px}.ev p:last-child{margin:0}
+.ev b{font-family:var(--mono);font-weight:600;color:var(--ink)}
+.ev .est{color:#8A5A26}
+#ev1{left:5%;top:136px}#ev2{right:5%;top:136px}
+#ev3{right:5%;top:480px}#ev4{left:5%;top:480px}
+
+/* 箭头 */
+.arrow{position:absolute;color:#A85B63;opacity:.28;transition:opacity .32s,color .32s;pointer-events:none}
+.arrow.lit{opacity:1;color:var(--ink)}
+.arrow.h{height:1px;width:76px;left:calc(50% - 38px);background:currentColor}
+.arrow.h::after{content:&quot;&quot;;position:absolute;right:-1px;top:-3px;
+  border-left:6px solid currentColor;border-top:3.5px solid transparent;border-bottom:3.5px solid transparent}
+.arrow.v{width:1px;height:168px;left:79%;top:140px;background:currentColor}
+.arrow.v::after{content:&quot;&quot;;position:absolute;bottom:-1px;left:-3px;
+  border-top:6px solid currentColor;border-left:3.5px solid transparent;border-right:3.5px solid transparent}
+.arrow.back{height:1px;width:76px;left:calc(50% - 38px);top:416px;background:currentColor}
+.arrow.back::after{content:&quot;&quot;;position:absolute;left:-1px;top:-3px;
+  border-right:6px solid currentColor;border-top:3.5px solid transparent;border-bottom:3.5px solid transparent}
+.arrow.up{width:1px;height:168px;left:21%;top:140px;background:currentColor}
+.arrow.up::after{content:&quot;&quot;;position:absolute;top:-1px;left:-3px;
+  border-bottom:6px solid currentColor;border-left:3.5px solid transparent;border-right:3.5px solid transparent}
+#a1{top:71px}#a2{}
+
+/* 中心小字 */
+.center{position:absolute;left:50%;top:252px;transform:translateX(-50%);width:196px;text-align:center}
+.center .c1{font-family:var(--serif);font-size:11px;letter-spacing:.08em;color:var(--ink);margin-bottom:9px}
+.center .c2{font-size:10px;line-height:1.8;color:#7C6B68}
+.center .c3{font:8.5px/1.7 var(--mono);letter-spacing:.04em;color:#AF9F9B;margin-top:6px}
+
+/* 出口：04 → 01 的虚线 */
+.exit-line{position:absolute;left:2.2%;top:150px;height:196px;width:1px;
+  background:repeating-linear-gradient(to bottom,#A85B63 0 4px,transparent 4px 9px);opacity:.65}
+.exit-pill{position:absolute;left:0.7%;top:222px;writing-mode:vertical-rl;
+  font:9px var(--mono);letter-spacing:.18em;color:var(--ink);background:var(--paper);
+  border:1px dashed #A85B63;border-radius:12px;padding:9px 5px;cursor:pointer;transition:.18s}
+.exit-pill:hover,.exit-pill.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.exit-ev{display:none;position:absolute;left:5%;right:5%;bottom:-2px;z-index:12;
+  background:var(--card);border:1px solid var(--line);border-top:2px dashed var(--ink);border-radius:3px;
+  padding:11px 14px;font-size:9px;line-height:1.8;color:#6B5E5C;
+  box-shadow:0 10px 24px rgba(74,20,27,.12)}
+.exit-ev.show{display:block}
+.exit-ev .tag{display:block;font:8px var(--mono);letter-spacing:.14em;color:#B08A8D;margin-bottom:6px}
+.exit-ev p{margin:0 0 5px}.exit-ev p:last-child{margin:0}
+.exit-ev b{font-family:var(--mono);font-weight:600;color:var(--ink)}
+
+/* ---------- 自己算一遍 ---------- */
+.calc{position:sticky;top:8vh;border:1px solid var(--line);border-radius:6px;
+  background:var(--card);padding:18px 17px 16px}
+.calc h2{font:500 10px var(--mono);letter-spacing:.18em;color:var(--ink);margin:0 0 4px}
+.calc .lead{font-size:10px;line-height:1.7;color:#9A8B87;margin:0 0 15px}
+.calc label{display:block;font-size:10.5px;color:#6B5E5C;margin-bottom:8px}
+.calc .field{display:flex;align-items:baseline;gap:6px;border-bottom:1px solid var(--line);padding-bottom:9px}
+.calc input{width:76px;border:0;background:transparent;outline:none;color:var(--ink);
+  font-family:var(--serif);font-size:30px;line-height:1;padding:0;text-align:left}
+.calc .unit{font:10px var(--mono);color:#9A8B87}
+.calc .result{margin:16px 0 14px;padding:12px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.calc .result .big{font-family:var(--serif);font-size:38px;line-height:1;color:var(--ink)}
+.calc .result .big small{font-family:var(--mono);font-size:12px;margin-left:5px}
+.calc .result .cap{font-size:10px;line-height:1.7;color:#8A7875;margin-top:7px}
+.calc .dest{margin:0 0 4px}
+.calc .dest .row{display:flex;justify-content:space-between;align-items:baseline;
+  font-size:10px;color:#6B5E5C;margin:0 0 4px}
+.calc .dest .row b{font:500 10px var(--mono);color:var(--ink)}
+.calc .track{height:3px;background:#EBE3DD;border-radius:2px;overflow:hidden;margin-bottom:9px}
+.calc .track i{display:block;height:100%;background:var(--ink);width:0;transition:width .3s}
+.calc .note{font:8.5px/1.7 var(--mono);color:#A89792;margin:11px 0 0}
+
+/* ---------- 结尾 ---------- */
+.outro{margin-top:8px;border-top:1px solid var(--line);padding-top:20px}
+.outro p{font-size:11.5px;line-height:2;letter-spacing:.03em;color:#6B5E5C;margin:0 0 7px}
+.outro .quote{font-family:var(--serif);font-size:13px;color:var(--ink);margin-top:14px;letter-spacing:.04em}
+.foot{margin:34px 0 0;padding-top:13px;border-top:1px solid var(--line);
+  font:9px/1.9 var(--mono);letter-spacing:.04em;color:#A69792;display:flex;
+  justify-content:space-between;gap:20px;flex-wrap:wrap}
+.wm{font-family:var(--serif);font-size:19px;letter-spacing:.08em;color:rgba(107,32,41,.11)}
+
+@media(max-width:900px){
+  body{padding:34px 16px 30px}
+  .body-grid{grid-template-columns:1fr;gap:0}
+  .calc{position:static;margin:18px 0 4px}
+  .hint{margin-bottom:10px}
+  .sticky{position:static}
+  .scrolly{height:200vh}
+  .stage{height:auto;display:flex;flex-direction:column;align-items:stretch;max-width:560px}
+  .node{position:static;width:100%;height:84px;flex:none}
+  .ev{position:static;width:100%;min-height:0;margin-top:7px}
+  .arrow,.arrow.h,.arrow.v,.arrow.back,.arrow.up{
+    position:relative;left:auto;right:auto;top:auto;bottom:auto;
+    width:1px;height:24px;margin:9px auto;background:currentColor;flex:none}
+  .arrow::after,.arrow.h::after,.arrow.v::after,.arrow.back::after,.arrow.up::after{
+    content:&quot;&quot;;position:absolute;left:-3.5px;bottom:-1px;top:auto;right:auto;
+    border-left:4px solid transparent;border-right:4px solid transparent;
+    border-top:6px solid currentColor;border-bottom:0}
+  .center{position:static;transform:none;width:100%;max-width:340px;margin:16px auto;padding:14px 0;
+    border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .exit-line{display:none}
+  .exit-pill{position:static;writing-mode:horizontal-tb;display:block;
+    margin:16px auto 0;padding:9px 14px;border-radius:16px;text-align:center;max-width:220px}
+  .exit-ev{position:static;margin-top:8px}
+  h1{font-size:32px}
+}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;main class=&quot;sheet&quot;&gt;
+  &lt;div class=&quot;kicker&quot;&gt;DATA / THE LOOP / 04 STEPS&lt;/div&gt;
+  &lt;h1&gt;越省，越不够&lt;/h1&gt;
+  &lt;p class=&quot;sub&quot;&gt;省出来的时间，又塞回了内容里&lt;/p&gt;
+  &lt;div class=&quot;rule&quot;&gt;&lt;/div&gt;
+  &lt;p class=&quot;hint&quot;&gt;点开任一步看证据　·　向下滚动，四步依次点亮&lt;/p&gt;
+
+  &lt;div class=&quot;body-grid&quot;&gt;
+    &lt;section class=&quot;scrolly&quot; id=&quot;scrolly&quot;&gt;
+      &lt;div class=&quot;sticky&quot;&gt;
+        &lt;div class=&quot;stage&quot; id=&quot;stage&quot;&gt;
+
+          &lt;div class=&quot;node n1&quot; data-step=&quot;0&quot; tabindex=&quot;0&quot; role=&quot;button&quot; aria-label=&quot;展开 01 内容太多的证据&quot;&gt;
+            &lt;span class=&quot;num&quot;&gt;01&lt;/span&gt;&lt;span class=&quot;dot&quot;&gt;&lt;/span&gt;&lt;span class=&quot;txt&quot;&gt;内容太多，看不完&lt;/span&gt;
+          &lt;/div&gt;
+          &lt;div class=&quot;ev&quot; id=&quot;ev1&quot;&gt;
+            &lt;span class=&quot;tag&quot;&gt;EVIDENCE / 01&lt;/span&gt;
+            &lt;p&gt;六道场景原因题里，&lt;b&gt;456 人次&lt;/b&gt;选「原生节奏偏慢，冗余信息较多」，占 &lt;b&gt;1883 人次&lt;/b&gt;的 &lt;b&gt;24.2%&lt;/b&gt;（排除「其他」）。&lt;/p&gt;
+            &lt;p&gt;另有 &lt;b&gt;63.9%&lt;/b&gt; 会拖进度条跳过片段、&lt;b&gt;55.5%&lt;/b&gt; 借助 AI 总结抓核心信息（Q20，n=155）。&lt;/p&gt;
+          &lt;/div&gt;
+
+          &lt;div class=&quot;arrow h&quot; id=&quot;a1&quot; data-step=&quot;0&quot;&gt;&lt;/div&gt;
+
+          &lt;div class=&quot;node n2&quot; data-step=&quot;1&quot; tabindex=&quot;0&quot; role=&quot;button&quot; aria-label=&quot;展开 02 开倍速的证据&quot;&gt;
+            &lt;span class=&quot;num&quot;&gt;02&lt;/span&gt;&lt;span class=&quot;dot&quot;&gt;&lt;/span&gt;&lt;span class=&quot;txt&quot;&gt;开倍速，抢时间&lt;/span&gt;
+          &lt;/div&gt;
+          &lt;div class=&quot;ev&quot; id=&quot;ev2&quot;&gt;
+            &lt;span class=&quot;tag&quot;&gt;EVIDENCE / 02&lt;/span&gt;
+            &lt;p&gt;&lt;b&gt;138 / 155（89.0%）&lt;/b&gt;动过速度滑块：55 人偶尔微调、59 人多数场景主动选、24 人几乎全程使用。&lt;/p&gt;
+            &lt;p&gt;六类场景均速从知识教化 &lt;b&gt;1.50×&lt;/b&gt; 到展演互动 &lt;b&gt;1.35×&lt;/b&gt;，其余依次为 1.45 / 1.43 / 1.43 / 1.40×。&lt;/p&gt;
+          &lt;/div&gt;
+
+          &lt;div class=&quot;arrow v&quot; id=&quot;a2&quot; data-step=&quot;1&quot;&gt;&lt;/div&gt;
+
+          &lt;div class=&quot;center&quot;&gt;
+            &lt;div class=&quot;c1&quot;&gt;省出的 10 分钟&lt;/div&gt;
+            &lt;div class=&quot;c2&quot;&gt;58.7% 又回到线上娱乐&lt;/div&gt;
+            &lt;div class=&quot;c3&quot;&gt;47.1% 线下休闲　·　39.4% 线上社交&lt;/div&gt;
+          &lt;/div&gt;
+
+          &lt;div class=&quot;node n3&quot; data-step=&quot;2&quot; tabindex=&quot;0&quot; role=&quot;button&quot; aria-label=&quot;展开 03 省出空闲的证据&quot;&gt;
+            &lt;span class=&quot;num&quot;&gt;03&lt;/span&gt;&lt;span class=&quot;dot&quot;&gt;&lt;/span&gt;&lt;span class=&quot;txt&quot;&gt;省出一段空闲&lt;/span&gt;
+          &lt;/div&gt;
+          &lt;div class=&quot;ev&quot; id=&quot;ev3&quot;&gt;
+            &lt;span class=&quot;tag est&quot;&gt;EVIDENCE / 03 · 推算值，非样本实测&lt;/span&gt;
+            &lt;p&gt;问卷没有直接测量「省下多少分钟」。以网络视听人均单日 &lt;b&gt;201 分钟&lt;/b&gt;为基数，按 &lt;b&gt;1.5×&lt;/b&gt; 折算：201 − 201÷1.5 ≈ &lt;b&gt;67 分钟&lt;/b&gt;。&lt;/p&gt;
+            &lt;p&gt;这是量级推算，仅用于演示，&lt;span class=&quot;est&quot;&gt;不能当作样本均值引用&lt;/span&gt;。&lt;/p&gt;
+          &lt;/div&gt;
+
+          &lt;div class=&quot;arrow back&quot; id=&quot;a3&quot; data-step=&quot;2&quot;&gt;&lt;/div&gt;
+
+          &lt;div class=&quot;node n4&quot; data-step=&quot;3&quot; tabindex=&quot;0&quot; role=&quot;button&quot; aria-label=&quot;展开 04 再塞回去的证据&quot;&gt;
+            &lt;span class=&quot;num&quot;&gt;04&lt;/span&gt;&lt;span class=&quot;dot&quot;&gt;&lt;/span&gt;&lt;span class=&quot;txt&quot;&gt;再塞进更多内容&lt;/span&gt;
+          &lt;/div&gt;
+          &lt;div class=&quot;ev&quot; id=&quot;ev4&quot;&gt;
+            &lt;span class=&quot;tag&quot;&gt;EVIDENCE / 04&lt;/span&gt;
+            &lt;p&gt;省下的碎片时间里，&lt;b&gt;58.7%&lt;/b&gt; 流向线上娱乐视频、&lt;b&gt;47.1%&lt;/b&gt; 用于线下放空、&lt;b&gt;39.4%&lt;/b&gt; 用于线上社交（Q28，n=155）。&lt;/p&gt;
+            &lt;p&gt;八项用途合计 &lt;b&gt;266.5%&lt;/b&gt;（人均 2.66 项）：同一段时间被分给好几件事，「省下」并不等于「空出来」。&lt;/p&gt;
+          &lt;/div&gt;
+
+          &lt;div class=&quot;arrow up&quot; id=&quot;a4&quot; data-step=&quot;3&quot;&gt;&lt;/div&gt;
+
+          &lt;div class=&quot;exit-line&quot;&gt;&lt;/div&gt;
+          &lt;button class=&quot;exit-pill&quot; id=&quot;exitPill&quot; aria-expanded=&quot;false&quot;&gt;关掉倍速 ↗&lt;/button&gt;
+          &lt;div class=&quot;exit-ev&quot; id=&quot;exitEv&quot;&gt;
+            &lt;span class=&quot;tag&quot;&gt;EXIT / 11.0% 的人没有按过倍速&lt;/span&gt;
+            &lt;p&gt;&lt;b&gt;17 / 155&lt;/b&gt; 保持原速，完整看完 &lt;b&gt;13 / 17（76.5%）&lt;/b&gt;，高于倍速组的 &lt;b&gt;69.6%&lt;/b&gt;——完播率最高。&lt;/p&gt;
+            &lt;p&gt;但满意度几乎没差：按自选速度分组，原速组 &lt;b&gt;5.39&lt;/b&gt;（n=38）、2×及以上组 &lt;b&gt;5.11&lt;/b&gt;（n=63），10 分制只差 0.28。&lt;/p&gt;
+            &lt;p&gt;可以退出，而退出的代价并不像想象中那么大。&lt;/p&gt;
+          &lt;/div&gt;
+
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/section&gt;
+
+    &lt;aside class=&quot;calc&quot;&gt;
+      &lt;h2&gt;自己算一遍&lt;/h2&gt;
+      &lt;p class=&quot;lead&quot;&gt;数字是你填的，结论才有代入感。&lt;/p&gt;
+      &lt;label for=&quot;mins&quot;&gt;你每天看视频&lt;/label&gt;
+      &lt;div class=&quot;field&quot;&gt;&lt;input id=&quot;mins&quot; type=&quot;number&quot; min=&quot;0&quot; max=&quot;1440&quot; step=&quot;10&quot; value=&quot;201&quot;&gt;&lt;span class=&quot;unit&quot;&gt;分钟&lt;/span&gt;&lt;/div&gt;
+      &lt;div class=&quot;result&quot;&gt;
+        &lt;div class=&quot;big&quot;&gt;&lt;span id=&quot;saved&quot;&gt;67&lt;/span&gt;&lt;small&gt;分钟&lt;/small&gt;&lt;/div&gt;
+        &lt;div class=&quot;cap&quot;&gt;按 1.5× 播放，约省下这么多时间。&lt;/div&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;dest&quot; id=&quot;dest&quot;&gt;&lt;/div&gt;
+      &lt;p class=&quot;note&quot;&gt;三项来自 Q28 多选题，可重叠、不能相加；这里按各自比例分别计算，看的是「可能流向哪里」。&lt;/p&gt;
+    &lt;/aside&gt;
+  &lt;/div&gt;
+
+  &lt;div class=&quot;outro&quot;&gt;
+    &lt;p&gt;四步走完，回到原点。一样的增量，日程里又多了一条待看。&lt;/p&gt;
+    &lt;p&gt;倍速原本是「减少输入」的工具，最后成了「增加输入」的许可证。&lt;/p&gt;
+    &lt;p class=&quot;quote&quot;&gt;「越省，越不够」——这不是悖论，是四步闭环的必然结果。&lt;/p&gt;
+  &lt;/div&gt;
+
+  &lt;div class=&quot;foot&quot;&gt;
+    &lt;span&gt;N = 155　·　时间去向为多选题（可叠加）　·　03 为推算值，非样本实测&lt;/span&gt;
+    &lt;span class=&quot;wm&quot;&gt;VISUAL SAMPLE&lt;/span&gt;
+  &lt;/div&gt;
+&lt;/main&gt;
+
+&lt;script&gt;
+/* ---------- 点击节点：框体不动，只在下方展开证据 ---------- */
+const nodes = Array.prototype.slice.call(document.querySelectorAll(&#x27;.node&#x27;));
+const evs = Array.prototype.slice.call(document.querySelectorAll(&#x27;.ev&#x27;));
+function closeAll(){
+  nodes.forEach(function(n){ n.classList.remove(&#x27;open&#x27;); });
+  evs.forEach(function(e){ e.classList.remove(&#x27;show&#x27;); });
+}
+nodes.forEach(function(n,i){
+  function toggle(){
+    const wasOpen = n.classList.contains(&#x27;open&#x27;);
+    closeAll();
+    if(!wasOpen){ n.classList.add(&#x27;open&#x27;); evs[i].classList.add(&#x27;show&#x27;); }
+  }
+  n.addEventListener(&#x27;click&#x27;, toggle);
+  n.addEventListener(&#x27;keydown&#x27;, function(e){
+    if(e.key===&#x27;Enter&#x27; || e.key===&#x27; &#x27;){ e.preventDefault(); toggle(); }
+  });
+});
+
+/* ---------- 出口：关掉倍速 ---------- */
+const pill = document.getElementById(&#x27;exitPill&#x27;);
+const exitEv = document.getElementById(&#x27;exitEv&#x27;);
+pill.addEventListener(&#x27;click&#x27;, function(){
+  const on = exitEv.classList.toggle(&#x27;show&#x27;);
+  pill.classList.toggle(&#x27;on&#x27;, on);
+  pill.setAttribute(&#x27;aria-expanded&#x27;, String(on));
+});
+
+/* ---------- 滚动驱动：01→02→03→04 每步 0.2 屏 ---------- */
+const sec = document.getElementById(&#x27;scrolly&#x27;);
+const arrows = Array.prototype.slice.call(document.querySelectorAll(&#x27;.arrow&#x27;));
+function onScroll(){
+  const r = sec.getBoundingClientRect();
+  const range = Math.max(1, r.height - window.innerHeight);
+  const p = Math.min(1, Math.max(0, -r.top / range));
+  const lit = Math.min(4, Math.floor(p * 4 + 0.00001));
+  arrows.forEach(function(a,i){
+    a.classList.toggle(&#x27;lit&#x27;, i &lt;= lit);
+  });
+  nodes.forEach(function(n,i){ n.classList.toggle(&#x27;reached&#x27;, i &lt;= lit); });
+}
+window.addEventListener(&#x27;scroll&#x27;, onScroll, {passive:true});
+window.addEventListener(&#x27;resize&#x27;, onScroll);
+onScroll();
+
+/* ---------- 自己算一遍 ---------- */
+const DEST = [
+  {name:&#x27;线上娱乐&#x27;, pct:58.7},
+  {name:&#x27;线下休闲&#x27;, pct:47.1},
+  {name:&#x27;线上社交&#x27;, pct:39.4}
+];
+const dest = document.getElementById(&#x27;dest&#x27;);
+const rows = [];
+DEST.forEach(function(d){
+  const wrap = document.createElement(&#x27;div&#x27;);
+  wrap.className = &#x27;dest&#x27;;
+  wrap.innerHTML = &#x27;&lt;div class=&quot;row&quot;&gt;&lt;span&gt;&#x27;+d.name+&#x27;　&#x27;+d.pct+&#x27;%&lt;/span&gt;&lt;b&gt;0 分钟&lt;/b&gt;&lt;/div&gt;&#x27;+
+                   &#x27;&lt;div class=&quot;track&quot;&gt;&lt;i&gt;&lt;/i&gt;&lt;/div&gt;&#x27;;
+  dest.appendChild(wrap);
+  rows.push({num:wrap.querySelector(&#x27;b&#x27;), bar:wrap.querySelector(&#x27;i&#x27;)});
+});
+function calc(){
+  let m = parseFloat(document.getElementById(&#x27;mins&#x27;).value);
+  if(!isFinite(m) || m &lt; 0) m = 0;
+  if(m &gt; 1440) m = 1440;
+  const saved = m - m/1.5;
+  document.getElementById(&#x27;saved&#x27;).textContent = Math.round(saved);
+  rows.forEach(function(r,i){
+    r.num.textContent = Math.round(saved * DEST[i].pct / 100) + &#x27; 分钟&#x27;;
+    r.bar.style.width = DEST[i].pct + &#x27;%&#x27;;
+  });
+}
+document.getElementById(&#x27;mins&#x27;).addEventListener(&#x27;input&#x27;, calc);
+calc();
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+" title="四步闭环图：点击看证据、滚动点亮箭头、关掉倍速的出口" loading="lazy" style="height:960px"></iframe>
+          </div>
+          <p class="embed-src">交互提示：点击节点看证据；滚动按顺序点亮箭头；04 与 01 之间的虚线是「关掉倍速」的出口。</p>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <article class="item" id="s6">
+    <div class="item-row fold" role="button" tabindex="0" aria-expanded="true">
+      <span class="item-no">06</span><span class="item-name">倍速可以开，但别让它成了唯一选项</span>
+      <span class="leader"></span><span class="price">FREE</span>
+    </div>
+    <div class="item-body">
+      <p>回到最开始的问题：倍速到底要不要开？</p>
+      <p>答案其实很简单：当然可以开，但别让倍速变成你唯一的观看节奏，更别让它渗进生活的所有角落。</p>
+      <p>倍速本身从来不是什么「原罪」，它就是信息爆炸的时代里，普通人应对内容洪流的一件实用工具。冗余的资讯、拖沓的剧情，开倍速快速扫过，本来就是很高效的选择。</p>
+      <p>真正值得警惕的是，当加速变成了默认习惯，我们会慢慢丢掉慢下来的耐心——碰到好故事不肯慢慢品，遇到知识点不肯沉下心琢磨，就连和人相处的时候，都忍不住想让人「说重点」。</p>
+      <p>我们当然可以用倍速对付不重要的内容，但一定要记得：给真正重要的知识、故事和人，留一点原速的耐心。</p>
+      <p>毕竟生活没有进度条，也没有倍速键。那些最有价值的时间，从来都快不得。</p>
+    </div>
+  </article>
+
+  <section class="total">
+    <div class="row"><span class="k">TOTAL</span><span class="v">ONE DAY</span></div>
+    <div class="sub">ITEM COUNT: 06　·　TAX INCL.　·　DATA RECEIPT NO. #TF-202612</div>
+  </section>
+
+  <div class="barcode" aria-hidden="true"></div>
+  <div class="barcode-no">2026 12 07</div>
+  <p class="sign">“Leave some time at 1.0×.”</p>
+  <div class="foot">*** CUSTOMER COPY ***</div>
+
+</main>
+<script>
+// 小票条目：点击标题行折叠 / 展开正文
+document.querySelectorAll('.fold').forEach(function(el){
+  function toggle(){
+    const item = el.closest('.item');
+    const collapsed = item.classList.toggle('collapsed');
+    el.setAttribute('aria-expanded', String(!collapsed));
+  }
+  el.addEventListener('click', toggle);
+  el.addEventListener('keydown', function(e){
+    if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); toggle(); }
+  });
+});
+</script>
+<script>
+/* 单文件版：把内嵌图表的源码用 Blob 打开为独立页面 */
+document.addEventListener('click', function(e){
+  var a = e.target.closest && e.target.closest('a.open-fig');
+  if(!a) return;
+  e.preventDefault();
+  var f = document.getElementById(a.dataset.fig);
+  if(!f) return;
+  var blob = new Blob([f.srcdoc], {type:'text/html;charset=utf-8'});
+  var url = URL.createObjectURL(blob);
+  window.open(url, '_blank', 'noopener');
+  setTimeout(function(){ URL.revokeObjectURL(url); }, 5000);
+});
+</script>
+</body>
+</html>
